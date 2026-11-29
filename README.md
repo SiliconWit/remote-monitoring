@@ -12,7 +12,7 @@ sidebar:
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Contributors Welcome](https://img.shields.io/badge/contributors-welcome-orange)
 
-**Read this series at:** [https://siliconwit.com/blog/remote-monitoring/](https://siliconwit.com/blog/remote-monitoring/)
+**Read this series at:** [https://siliconwit.com/learn/remote-monitoring/](https://siliconwit.com/learn/remote-monitoring/)
 
 A post-per-installation series on what connected equipment actually tells you. Each post takes one live device from the SiliconWit public reference fleet, reads its charts properly, works the arithmetic, and asks what catching that fault early is worth. Every figure quoted in a post is derived from that device's own readings, never illustrative.
 
@@ -20,23 +20,23 @@ A post-per-installation series on what connected equipment actually tells you. E
 
 | # | Post | Installation | Angle |
 |---|------|--------------|-------|
-| 1 | [Cold Store Monitoring](https://siliconwit.com/blog/remote-monitoring/cold-store-seafood/) | [Cold store, seafood processing](https://siliconwit.io/d/cold-store-seafood) | The compliance record, and duty as the early warning |
-| 2 | [The Pump That Ran Dry](https://siliconwit.com/blog/remote-monitoring/borehole-and-storage-tank/) | [Borehole and storage tank](https://siliconwit.io/d/borehole-and-storage-tank) | Incident post-mortem |
-| 3 | [Never Off, Still a Shift Short](https://siliconwit.com/blog/remote-monitoring/cnc-machine-tool/) | [CNC machine tool](https://siliconwit.io/d/cnc-machine-tool) | Utilisation economics and quoting |
-| 4 | [The Alarm That Fires Every Night](https://siliconwit.com/blog/remote-monitoring/greenhouse-cut-flowers/) | [Greenhouse, cut flowers](https://siliconwit.io/d/greenhouse-cut-flowers) | Threshold placement and alert fatigue |
-| 5 | [Forty Litres, Engine Stopped](https://siliconwit.com/blog/remote-monitoring/off-grid-tower-solar-genset/) | [Off-grid tower site](https://siliconwit.io/d/off-grid-tower-solar-genset) | Fuel reconciliation |
-| 6 | [Fans on a Timer, or on a Reading](https://siliconwit.com/blog/remote-monitoring/car-park-co-monitoring/) | [Car park carbon monoxide](https://siliconwit.io/d/car-park-co-monitoring) | Demand-driven ventilation |
-| 7 | [The Excursion Nobody Saw](https://siliconwit.com/blog/remote-monitoring/laboratory-incubator/) | [Laboratory incubator](https://siliconwit.io/d/laboratory-incubator) | Data integrity |
-| 8 | [Thirty Outages Nobody Logged](https://siliconwit.com/blog/remote-monitoring/building-power-monitoring/) | [Building power monitoring](https://siliconwit.io/d/building-power-monitoring) | Frequency against duration |
-| 9 | [Built by a Class, Left Public](https://siliconwit.com/blog/remote-monitoring/student-weather-station/) | [Student weather station](https://siliconwit.io/d/student-weather-station) | A reading against a measurement |
-| 10 | [Counting the Wrong Events](https://siliconwit.com/blog/remote-monitoring/voltage-sags-equipment-damage/) | [UPS and power quality](https://siliconwit.io/d/ups-power-quality) | The event that is not an outage |
-| 11 | [Nothing Was Ever Out of Range](https://siliconwit.com/blog/remote-monitoring/minimum-night-flow-leak-detection/) | [District water metering](https://siliconwit.io/d/district-water-metering) | The fault no threshold catches |
-| 12 | [The Load That Runs When Nobody Is There](https://siliconwit.com/blog/remote-monitoring/compressed-air-leaks-cost/) | [Plant air compressor](https://siliconwit.io/d/plant-air-compressor) | Measuring where every other contribution is zero |
-| 13 | [Your Best Output Day Was Your Worst Performance Day](https://siliconwit.com/blog/remote-monitoring/solar-underperformance-performance-ratio/) | [Commercial rooftop solar](https://siliconwit.io/d/commercial-rooftop-solar) | A ratio, not a threshold |
-| 14 | [A Detector That Reads Zero](https://siliconwit.com/blog/remote-monitoring/gas-detector-reads-zero/) | [Commercial kitchen LPG](https://siliconwit.io/d/commercial-kitchen-lpg) | Silence is ambiguous |
-| 15 | [The Silo Never Got Hot](https://siliconwit.com/blog/remote-monitoring/grain-storage-spoilage-monitoring/) | [Grain storage silo](https://siliconwit.io/d/grain-storage-silo) | The leading indicator beats the obvious one |
-| 16 | [The Bearing Told Us in May](https://siliconwit.com/blog/remote-monitoring/vibration-trend-bearing-wear/) | [Production line drive motor](https://siliconwit.io/d/production-line-motor) | Trend as a forecast, not a threshold |
-| 17 | [Two Zones, Same Loss, Opposite Cause](https://siliconwit.com/blog/remote-monitoring/non-revenue-water-district-metering/) | [DMA residential, older mains, commercial](https://siliconwit.io/d/dma-old-mains-zone) | Physical loss against apparent loss |
+| 1 | [Cold Store Monitoring](https://siliconwit.com/learn/remote-monitoring/cold-store-seafood/) | [Cold store, seafood processing](https://siliconwit.io/d/cold-store-seafood) | The compliance record, and duty as the early warning |
+| 2 | [The Pump That Ran Dry](https://siliconwit.com/learn/remote-monitoring/borehole-and-storage-tank/) | [Borehole and storage tank](https://siliconwit.io/d/borehole-and-storage-tank) | Incident post-mortem |
+| 3 | [Never Off, Still a Shift Short](https://siliconwit.com/learn/remote-monitoring/cnc-machine-tool/) | [CNC machine tool](https://siliconwit.io/d/cnc-machine-tool) | Utilisation economics and quoting |
+| 4 | [The Alarm That Fires Every Night](https://siliconwit.com/learn/remote-monitoring/greenhouse-cut-flowers/) | [Greenhouse, cut flowers](https://siliconwit.io/d/greenhouse-cut-flowers) | Threshold placement and alert fatigue |
+| 5 | [Forty Litres, Engine Stopped](https://siliconwit.com/learn/remote-monitoring/off-grid-tower-solar-genset/) | [Off-grid tower site](https://siliconwit.io/d/off-grid-tower-solar-genset) | Fuel reconciliation |
+| 6 | [Fans on a Timer, or on a Reading](https://siliconwit.com/learn/remote-monitoring/car-park-co-monitoring/) | [Car park carbon monoxide](https://siliconwit.io/d/car-park-co-monitoring) | Demand-driven ventilation |
+| 7 | [The Excursion Nobody Saw](https://siliconwit.com/learn/remote-monitoring/laboratory-incubator/) | [Laboratory incubator](https://siliconwit.io/d/laboratory-incubator) | Data integrity |
+| 8 | [Thirty Outages Nobody Logged](https://siliconwit.com/learn/remote-monitoring/building-power-monitoring/) | [Building power monitoring](https://siliconwit.io/d/building-power-monitoring) | Frequency against duration |
+| 9 | [Built by a Class, Left Public](https://siliconwit.com/learn/remote-monitoring/student-weather-station/) | [Student weather station](https://siliconwit.io/d/student-weather-station) | A reading against a measurement |
+| 10 | [Counting the Wrong Events](https://siliconwit.com/learn/remote-monitoring/voltage-sags-equipment-damage/) | [UPS and power quality](https://siliconwit.io/d/ups-power-quality) | The event that is not an outage |
+| 11 | [Nothing Was Ever Out of Range](https://siliconwit.com/learn/remote-monitoring/minimum-night-flow-leak-detection/) | [District water metering](https://siliconwit.io/d/district-water-metering) | The fault no threshold catches |
+| 12 | [The Load That Runs When Nobody Is There](https://siliconwit.com/learn/remote-monitoring/compressed-air-leaks-cost/) | [Plant air compressor](https://siliconwit.io/d/plant-air-compressor) | Measuring where every other contribution is zero |
+| 13 | [Your Best Output Day Was Your Worst Performance Day](https://siliconwit.com/learn/remote-monitoring/solar-underperformance-performance-ratio/) | [Commercial rooftop solar](https://siliconwit.io/d/commercial-rooftop-solar) | A ratio, not a threshold |
+| 14 | [A Detector That Reads Zero](https://siliconwit.com/learn/remote-monitoring/gas-detector-reads-zero/) | [Commercial kitchen LPG](https://siliconwit.io/d/commercial-kitchen-lpg) | Silence is ambiguous |
+| 15 | [The Silo Never Got Hot](https://siliconwit.com/learn/remote-monitoring/grain-storage-spoilage-monitoring/) | [Grain storage silo](https://siliconwit.io/d/grain-storage-silo) | The leading indicator beats the obvious one |
+| 16 | [The Bearing Told Us in May](https://siliconwit.com/learn/remote-monitoring/vibration-trend-bearing-wear/) | [Production line drive motor](https://siliconwit.io/d/production-line-motor) | Trend as a forecast, not a threshold |
+| 17 | [Two Zones, Same Loss, Opposite Cause](https://siliconwit.com/learn/remote-monitoring/non-revenue-water-district-metering/) | [DMA residential, older mains, commercial](https://siliconwit.io/d/dma-old-mains-zone) | Physical loss against apparent loss |
 
 Every installation above is on the [public device gallery](https://siliconwit.io/public-devices), open with no account.
 
