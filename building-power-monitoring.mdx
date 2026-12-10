@@ -78,13 +78,13 @@ A monthly availability figure would have shown this building as healthy. Neither
 <InArticleAd />
 
 
-![UPS battery state of charge over three days, discharging at each outage and not fully recovering](/device-plots/building-power-monitoring-2.webp)
+![UPS battery state of charge over three days, discharging at each outage and back at 100% within hours](/device-plots/building-power-monitoring-2.webp)
 
 The UPS battery chart is where this gets worse, and it is not the chart anyone would have gone looking for.
 
 Across the month this building raised **seven separate UPS battery low alerts**, and they descend: 31%, 30%, 28%, 18%, 16%, 14%, and 12%. A UPS reaching 12% is a UPS that came close to not making it.
 
-The mechanism is straightforward once the outage frequency is in front of you. A battery needs longer to recharge than to discharge. When interruptions arrive every day or two, the bank starts each one from a lower state of charge than the last, and its effective ride-through shrinks with every event. **The battery was never failing. It was never being given time to recover.**
+The mechanism shows once the outage log is beside it. In the three days above, the bank is back at 100% within hours of each outage, so it is not short of recharge time. A full, healthy bank goes lower only when an outage lasts longer or the load on it is heavier, and the outage log says which. **The battery was not failing. It was being asked to carry more.**
 
 That is a conclusion only available from two readings together. Outage frequency alone looks survivable. Battery charge alone looks like an ageing bank due for replacement, which is an expensive and completely wrong diagnosis. Read side by side, they say the supply is the problem and the battery is the symptom.
 
