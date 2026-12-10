@@ -42,13 +42,13 @@ The charts below come from a SiliconWit reference device: a continuously running
 <InArticleAd />
 
 
-![Tank level and pump duty over a day and a half, four fill cycles that all look alike](/device-plots/borehole-and-storage-tank-dry-run-1.png)
+![Tank level and pump duty over a day and a half, four fill cycles that all look alike](/device-plots/borehole-and-storage-tank-dry-run-1.webp)
 
 Here is a day and a half of tank level and pump duty. Four fill cycles. The tank sawtooths down from about 92% to about 37% as the building draws on it, the pump kicks in at 100% duty, the tank refills, the pump stops.
 
 Now find the one where the pump ran dry.
 
-You cannot, and that is the entire point of this post. The fourth cycle, the one starting Sunday morning, delivered its water. The tank reached its usual level. Anyone checking the tank on Sunday afternoon, or looking at this chart on Monday, would have concluded the system was healthy, because by every measure on this chart it was. Level control is a closed loop, and a closed loop is very good at hiding how hard it had to work to close.
+You cannot, and that is the entire point of this post. The third cycle, the one starting Sunday morning, delivered its water. The tank reached its usual level. Anyone checking the tank on Sunday afternoon, or looking at this chart on Monday, would have concluded the system was healthy, because by every measure on this chart it was. Level control is a closed loop, and a closed loop is very good at hiding how hard it had to work to close.
 
 This is worth sitting with, because tank level is the reading most people install first. It is the obvious one. It answers the question everybody asks, which is whether there is water. It does not answer the question that costs money, which is what condition the pump is in.
 
@@ -57,13 +57,13 @@ This is worth sitting with, because tank level is the reading most people instal
 <InArticleAd />
 
 
-![Motor current over the same window, three square pulses and a fourth with a depressed shoulder](/device-plots/borehole-and-storage-tank-dry-run-2.png)
+![Motor current over the same window, three square pulses and one, on Sunday morning, with a depressed shoulder](/device-plots/borehole-and-storage-tank-dry-run-2.webp)
 
 Same window, same four cycles, one reading: the current the motor is drawing.
 
 Three of these pulses are the same shape. The pump starts, current goes almost immediately to somewhere around 9.2 to 9.5 A, holds flat while it lifts water, and drops to zero when it stops. Square, boring, correct.
 
-The fourth is not square. Look at Sunday morning. Current comes up to **4.8 A against a rated 8.9 A**, which is
+The third is not square. Look at Sunday morning. Current comes up to **4.8 A against a rated 8.9 A**, which is
 
 $$\frac{4.8\ \text{A}}{8.9\ \text{A}} = 54\%\ \text{of rated load}$$
 
