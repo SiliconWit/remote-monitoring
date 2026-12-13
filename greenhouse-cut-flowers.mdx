@@ -1,10 +1,10 @@
 ---
 title: 'The Alarm That Fires Every Night: Reading a Greenhouse Humidity Threshold'
-description: 'A cut flower greenhouse raised 24 humidity alerts in a month, 18 of them at the same hour. This reads the charts and shows why a threshold set at the normal is worse than no threshold at all.'
+description: 'A cut flower greenhouse raised 14 humidity alerts in fourteen days, 11 of them at the same hour. This reads the charts and shows why a threshold set at the normal is worse than no threshold at all.'
 contributors: "sam-macharia"
 pubDate: 2026-07-11
 tags: ["agriculture", "remote-monitoring", "iot", "greenhouse", "alerts", "horticulture", "alarm-management"]
-excerpt: "An alert that fires every night is not an alert. It is a nightly notification that the greenhouse is behaving exactly as it always does, and the cost of it is that the one night something is genuinely wrong will look identical to the twenty three nights that were fine. This post reads three days from a monitored cut flower greenhouse and works out where the threshold should have been."
+excerpt: "An alert that fires every night is not an alert. It is a nightly notification that the greenhouse is behaving exactly as it always does, and the cost of it is that the one night something is genuinely wrong will look identical to the fourteen nights that were fine. This post reads two weeks from a monitored cut flower greenhouse and works out where the threshold should have been."
 heroImage: "https://cdn.siliconwit.com/blog/remote-monitoring/greenhouse-cut-flowers.png"
 ---
 
@@ -31,13 +31,15 @@ The failure mode of a monitoring system is not usually that it misses something.
 
 Cut flowers under glass, with temperature, humidity, CO2 and vent position all reported. The grower's summary of the stakes is short: one bad afternoon costs a shipment.
 
-Over the last month this greenhouse raised 30 alerts. Twenty four of them were the same alert, `humidity high, spoilage risk`. Eighteen of those twenty four arrived at 23:00, and another five at 22:00.
+Over the fourteen days behind this post, 23 November to 6 December 2026, this greenhouse raised 18 alerts. Fourteen of them were the same alert, `humidity high, spoilage risk`, one on every night. Eleven of those fourteen arrived at 21:00, and the other three at 22:00.
 
-Three quarters of them landed at a single hour of the day:
+Nearly four in five of them landed at a single hour of the day:
 
-$$\frac{18\ \text{alerts at 23:00}}{24\ \text{humidity alerts}} = 75\%$$
+$$\frac{11\ \text{alerts at 21:00}}{14\ \text{humidity alerts}} = 79\%$$
 
-That distribution is the whole story. A fault does not keep office hours. Something that happens at the same hour on nearly every night of the month is not a fault, it is the climate of the building.
+That distribution is the whole story. A fault does not keep office hours. Something that happens at the same hour on every night of a fortnight is not a fault, it is the climate of the building.
+
+Two weeks, because one night is an event and fourteen nights are a pattern, and because over two weeks the weather outside changes. The warmest it got outside ranged from 24.3 °C on one day to 28.7 °C on another, and the night humidity settled at the same height either way.
 
 :::note[About this device]
 The charts below come from a SiliconWit reference device: a continuously running installation kept online so anyone can open a populated dashboard for their own industry before connecting equipment of their own. Its readings come from a physics model driven by real weather data, so the daily rhythms and failure behaviour are the ones this equipment would actually produce. The images are captured snapshots; the [live device](https://siliconwit.io/d/greenhouse-cut-flowers) keeps moving.
@@ -48,43 +50,43 @@ The charts below come from a SiliconWit reference device: a continuously running
 <InArticleAd />
 
 
-![Humidity and vent opening over three days, humidity plateauing near eighty per cent every night while the vents sit shut](/device-plots/greenhouse-cut-flowers-1.webp)
+![Humidity and vent opening over fourteen days, humidity plateauing near eighty per cent every night while the vents sit shut](/device-plots/greenhouse-cut-flowers-1.webp)
 
 Two readings on one axis because both are percentages, and the relationship between them is the point.
 
-Follow the humidity line first. Every day it is driven down to somewhere in the fifties, and every night it climbs back and then flattens. It does not spike. It plateaus, and it plateaus at the same height each time. Across the nights in this window the mean between 22:00 and 03:00 was **79.8%**, and the highest value reached was **81.0%**. Through the middle of the day it averaged **56.2%**, bottoming out at 51%.
+Follow the humidity line first. Every day it is driven down to somewhere in the forties or fifties, and every night it climbs back and then flattens. It does not spike. It plateaus, and it plateaus at the same height each time. Across the nights in this window the mean between 22:00 and 03:00 was **80.4%**, and the highest value reached was **82.0%**. Through the middle of the day it averaged **54.4%**, bottoming out at 45.5%.
 
-Now follow the vent line. The vents open during the day, reaching 75% at the peak, and they close to zero at night. That is correct behaviour and it is also the mechanism: a sealed glasshouse with plants transpiring inside it and no air exchange will saturate, every night, forever. The humidity plateau is not a malfunction. It is what the building does when the vents shut.
+Now follow the vent line. The vents open during the day, fully open on most afternoons, and they close to zero at night. That is correct behaviour and it is also the mechanism: a sealed glasshouse with plants transpiring inside it and no air exchange will saturate, every night, forever. The humidity plateau is not a malfunction. It is what the building does when the vents shut.
 
-So the alert threshold was set at 80%, and the greenhouse sits at 79.8% every night by design.
+So the alert threshold was set at 80%, and the greenhouse sits at 80.4% every night by design.
 
 ## Why this is worse than no alert
 
 <InArticleAd />
 
 
-![Inside, peak and outside temperature over the same three days](/device-plots/greenhouse-cut-flowers-temp-1.webp)
+![Inside, peak and outside temperature over the same fourteen days](/device-plots/greenhouse-cut-flowers-temp-1.webp)
 
 A threshold placed at the normal has three costs, and they compound.
 
-The first is that it trains the grower to dismiss the notification. After the fourth consecutive night, the alert stops carrying information and becomes weather. The twenty fifth one, the night the vents jam shut or the heating fails and humidity holds at 88% until morning, arrives in the same envelope as the twenty four that were fine.
+The first is that it trains the grower to dismiss the notification. After the fourth consecutive night, the alert stops carrying information and becomes weather. The fifteenth one, the night the vents jam shut or the heating fails and humidity holds at 88% until morning, arrives in the same envelope as the fourteen that were fine.
 
-The second is subtler. A threshold that fires constantly makes the alert history useless as a record. You cannot look back at a month and ask what happened, because the answer is always the same thing that always happens. The log stops being evidence.
+The second is subtler. A threshold that fires constantly makes the alert history useless as a record. You cannot look back at a fortnight and ask what happened, because the answer is always the same thing that always happens. The log stops being evidence.
 
 The third is that it hides the reading that actually predicts the loss. Botrytis on cut flowers is not driven by touching 80% for a moment. It is driven by staying high, with still air, long enough for free water to form on the petals. **Duration and air movement are the risk. The instantaneous number is not.** An alert built on the instantaneous number will fire on every harmless night and stay silent through a genuinely dangerous one that happens to peak at 79%.
 
-The temperature chart above is the control case for comparison. Inside tracks outside with the greenhouse's own gain on top, peaking at 26.9 °C against an outside maximum of 25.2 °C, and it raised no alerts at all during this window because its threshold is somewhere it does not normally go.
+The temperature chart above is the control case for comparison. Inside tracks outside with the greenhouse's own gain on top, peaking at 30.2 °C against an outside maximum of 28.7 °C, and it raised no alerts at all during this window because its threshold is somewhere it does not normally go.
 
 ## What the threshold should be
 
 <InArticleAd />
 
 
-![Panel (a): an alert threshold at 80 per cent drawn across a normal operating band that runs from 51 to 81 per cent, so the rule sits inside the range the greenhouse reaches every day. Panel (b): the same band with the threshold moved to 85 per cent, above anything the building produces on its own, silent until a genuine excursion pushes through it](./images/threshold-placement.svg)
+![Panel (a): an alert threshold at 80 per cent drawn across a normal operating band that runs from 45 to 82 per cent, so the rule sits inside the range the greenhouse reaches every day. Panel (b): the same band with the threshold moved to 85 per cent, above anything the building produces on its own, silent until a genuine excursion pushes through it](./images/threshold-placement.svg)
 
 The fix costs nothing but thought, and there are three honest options.
 
-**Move the number.** The cheapest change. If the greenhouse normally reaches 81%, the alert belongs at 85% or higher, above anything the building produces on its own. This takes five minutes and removes 24 alerts a month. It is also the weakest option, because it still asks a single instantaneous reading to represent a cumulative risk.
+**Move the number.** The cheapest change. If the greenhouse normally reaches 82%, the alert belongs at 85% or higher, above anything the building produces on its own. This takes five minutes and removes an alert from every night. It is also the weakest option, because it still asks a single instantaneous reading to represent a cumulative risk.
 
 **Alert on duration instead.** Fire when humidity stays above a level for longer than it normally does, not when it crosses it. Something like "above 80% for more than eight hours" never fires on an ordinary night that recovers at dawn, and fires immediately on a morning when the vents did not open.
 
@@ -101,9 +103,9 @@ The numbers below are a worked example, not a promise. Put your own figures in.
 
 A shipment of cut flowers rejected for grey mould is a total loss on that consignment plus the standing of the grower with the buyer, and the second one costs more than the first. Set against that, the monitoring is trivial. The real risk here is not the cost of the sensor, it is the cost of a badly configured rule.
 
-- Twenty four dismissible alerts a month is the mechanism by which a working monitoring system quietly becomes decorative.
+- One dismissible alert every night is the mechanism by which a working monitoring system quietly becomes decorative.
 - A rule with **duration in it** costs the same as a rule without, and is the difference between an alert history that is evidence and one that is noise.
-- The **soil moisture side** of this device is set better, and it shows: it raised six alerts in the month, all at genuinely low readings around 11 to 14%, and every one of them was worth acting on.
+- The **soil moisture side** of this device is set better, and it shows: it raised four alerts in the fortnight, all at genuinely low readings between 13.2 and 13.8%, and every one of them was worth acting on.
 - Getting a threshold right is a **one time cost** that pays every month afterwards, which is the opposite of most operational spending.
 
 ## What to measure if you run one of these
