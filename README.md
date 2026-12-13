@@ -85,14 +85,16 @@ Explanatory figures live in `images/` in this repository. Chart images and hero 
 Every figure in a post comes from the readings of the installation it is about. Charts are rendered by `scripts/generate-device-plots.py` in the main site repository:
 
 ```bash
-# default: the trailing three days
-python3 scripts/generate-device-plots.py cold-store-seafood
+# a window chosen for the post: --days is required, there is no default window
+python3 scripts/generate-device-plots.py cold-store-seafood --days 7 --end 2026-12-07T00:00
 
 # a window anchored on a logged incident, with explicit fields per chart
 python3 scripts/generate-device-plots.py borehole-and-storage-tank \
     --incident 1 --days 1.5 --suffix dry-run \
     --fields "tank_level_pct,pump_duty_pct|motor_current_a"
 ```
+
+The charts in the cases themselves are drawn by `scripts/remote-monitoring-plots.py`, which sets the window of each case on its own, with the reason for it: a week for a duty cycle, a month for outages counted by the month, and so on. No case takes its window from a default.
 
 The rendered PNGs are committed to the main repository rather than fetched at page render. An installation can be retired or made private, and a post from 2026 still has to draw its charts in 2029. The image is the record; the link to the live device is a courtesy on top of it.
 
