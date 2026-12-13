@@ -1,10 +1,10 @@
 ---
-title: 'Thirty Outages Nobody Logged: Reading a Building Supply'
-description: 'A building logged thirty outages in a month, but the readings show five times that much time without mains, and its UPS battery ran lower in each long one. This reads both charts and what 97.5% availability actually means.'
+title: 'Sixteen Outages Nobody Logged: Reading a Building Supply'
+description: 'A building logged sixteen outages in a month, but the readings show six times that much time without mains, and its UPS battery ran flat in the longest ones. This reads both charts and what 97.9% availability actually means.'
 contributors: "sam-macharia"
 pubDate: 2026-07-29
 tags: ["smart-buildings", "remote-monitoring", "iot", "power-quality", "ups", "facilities", "tenants"]
-excerpt: "Ninety seven and a half per cent availability sounds like a pass. It is eighteen hours of darkness a month, delivered in interruptions short enough that nobody wrote them down and long enough to drop every server in the building. This post reads a month of a monitored building supply."
+excerpt: "Ninety seven point nine per cent availability sounds like a pass. It is fifteen hours of darkness a month, delivered in interruptions short enough that nobody wrote them down and long enough to drop every server in the building. This post reads a month of a monitored building supply."
 heroImage: "https://cdn.siliconwit.com/blog/remote-monitoring/building-power-monitoring.png"
 ---
 
@@ -31,11 +31,13 @@ A tenant calls to say their equipment restarted. The building manager checks, fi
 
 Monitoring on the incoming supply for a whole building. The owner's reason for it is a single sentence and it is about people rather than equipment: tenants ask what happened, and now they can be told.
 
-Over the last month the alert log recorded **30 separate mains outages**, totalling **204 minutes**. The longest was 14 minutes, the shortest was one.
+Over the thirty days behind this post, 7 November to 6 December 2026, the alert log recorded **16 separate mains outages**, totalling **139 minutes**. The longest was 22 minutes, the shortest was one.
 
-The readings underneath tell a larger story. Summed across the month, this supply spent **1,082 minutes without mains**, which is just over **18 hours**:
+A month, because outages are counted by the month: it is the period a utility, a landlord and a tenant all use, and a shorter window holds too few events to count fairly.
 
-$$\text{availability} = 1 - \frac{1{,}082\ \text{min}}{30 \times 1{,}440\ \text{min}} = 1 - \frac{1{,}082}{43{,}200} = 97.5\%$$ The alert log accounts for less than a fifth of that. This post is partly about the gap between those two numbers.
+The readings underneath tell a larger story. Summed across the month, this supply spent **901 minutes without mains**, which is **15 hours**:
+
+$$\text{availability} = 1 - \frac{901\ \text{min}}{30 \times 1{,}440\ \text{min}} = 1 - \frac{901}{43{,}200} = 97.9\%$$ The alert log accounts for less than a sixth of that. This post is partly about the gap between those two numbers.
 
 :::note[About this device]
 The charts below come from a SiliconWit reference device: a continuously running installation kept online so anyone can open a populated dashboard for their own industry before connecting equipment of their own. Its readings come from a physics model driven by real weather data, so the daily rhythms and failure behaviour are the ones this equipment would actually produce. The images are captured snapshots; the [live device](https://siliconwit.io/d/building-power-monitoring) keeps moving.
@@ -46,30 +48,30 @@ The charts below come from a SiliconWit reference device: a continuously running
 <InArticleAd />
 
 
-![Supply voltage and minimum voltage over three days, dropping to zero at each interruption](/device-plots/building-power-monitoring-1.webp)
+![Supply voltage and minimum voltage over thirty days, dropping to zero at each interruption](/device-plots/building-power-monitoring-1.webp)
 
 Two lines that are usually close together and occasionally are not.
 
-**Supply voltage** is the value at the moment of sampling, averaging 224.4 V here. **Minimum voltage** is the lowest the supply reached within each reporting window, averaging 214.4 V. The gap between those two numbers is the more interesting reading, because it is where the sags live.
+**Supply voltage** is the value at the moment of sampling, averaging 225.0 V here. **Minimum voltage** is the lowest the supply reached within each reporting window, averaging 216.8 V. The gap between those two numbers is the more interesting reading, because it is where the sags live.
 
 A sag is a voltage dip too brief to be called an outage and quite long enough to reset a controller, drop a session or trip a motor starter. It will not appear in the instantaneous line at all unless you sample exactly at the wrong moment. It appears reliably in the minimum, and that is the whole reason the minimum is recorded separately.
 
-Then there are the interruptions, where both lines go to zero together. Thirty of them in a month, none longer than a quarter of an hour.
+Then there are the interruptions, where both lines go to zero together. Sixteen of them in a month. The alert log puts none of them above 22 minutes; the readings show them lasting from a quarter of an hour to nearly two and a half hours.
 
 ## The percentage that hides the problem
 
 <InArticleAd />
 
 
-![Panel (a): the arithmetic of availability, showing 1082 minutes of a 43200 minute month as a thin sliver that reads as 97.5 per cent. Panel (b): the same 1082 minutes redrawn as the interruption count, showing that the damage follows the number of events rather than their total length](./images/availability-arithmetic.svg)
+![Panel (a): the arithmetic of availability, showing 901 minutes of a 43200 minute month as a thin sliver that reads as 97.9 per cent. Panel (b): the same 901 minutes redrawn as the interruption count, showing that the damage follows the number of events rather than their total length](./images/availability-arithmetic.svg)
 
-It is worth stopping on 97.5%, because that number is the reason nothing was ever done about this.
+It is worth stopping on 97.9%, because that number is the reason nothing was ever done about this.
 
-Availability expressed as a percentage flatters short frequent failures. Two and a half per cent unavailability sounds like a rounding error. Spread over a month it is **eighteen hours**, and delivered as dozens of separate events it is considerably more damaging than one eighteen hour outage would be. Anything that restarts, restarts every time. Anything with a spin up cost pays it every time. Every one of those events is a fresh opportunity for a file to be written half way.
+Availability expressed as a percentage flatters short frequent failures. Two per cent unavailability sounds like a rounding error. Spread over a month it is **fifteen hours**, and delivered as sixteen separate events it is considerably more damaging than one fifteen hour outage would be. Anything that restarts, restarts every time. Anything with a spin up cost pays it every time. Every one of those events is a fresh opportunity for a file to be written half way.
 
-There is a second lesson in the gap between the 204 minutes in the alert log and the 1,082 minutes in the readings. **An alert log is a record of what crossed a rule, not a record of what happened.** Anything that fell below the rule's threshold, or arrived while an alert was already open, is missing from it. If you are judging a supply, judge it on the measurement and use the log to navigate.
+There is a second lesson in the gap between the 139 minutes in the alert log and the 901 minutes in the readings. **An alert log is a record of what crossed a rule, not a record of what happened.** Anything that fell below the rule's threshold, or arrived while an alert was already open, is missing from it. If you are judging a supply, judge it on the measurement and use the log to navigate.
 
-Frequency and duration are different quantities and they do different damage. A supply that fails once for eighteen hours is a supply problem. A supply that fails dozens of times for a few minutes is a **reliability** problem, and the two want opposite responses: the first wants a generator, the second wants ride-through.
+Frequency and duration are different quantities and they do different damage. A supply that fails once for fifteen hours is a supply problem. A supply that fails sixteen times in a month, mostly for under an hour, is a **reliability** problem, and the two want opposite responses: the first wants a generator, the second wants ride-through.
 
 A monthly availability figure would have shown this building as healthy. Neither the percentage nor the alert log, on its own, shows what is actually happening.
 
@@ -78,13 +80,13 @@ A monthly availability figure would have shown this building as healthy. Neither
 <InArticleAd />
 
 
-![UPS battery state of charge over three days, discharging at each outage and back at 100% within hours](/device-plots/building-power-monitoring-2.webp)
+![UPS battery state of charge over thirty days, discharging at each outage, running flat in the longest ones, and back at 100% within hours](/device-plots/building-power-monitoring-2.webp)
 
 The UPS battery chart is where this gets worse, and it is not the chart anyone would have gone looking for.
 
-Across the month this building raised **seven separate UPS battery low alerts**, and they descend: 31%, 30%, 28%, 18%, 16%, 14%, and 12%. A UPS reaching 12% is a UPS that came close to not making it.
+Across the month this building raised **eight separate UPS battery low alerts**, between 32% and 18%. The readings are worse than the alerts: in four of the outages the bank ran down to **0%**. A UPS at zero is a UPS that did not make it.
 
-The mechanism shows once the outage log is beside it. In the three days above, the bank is back at 100% within hours of each outage, so it is not short of recharge time. A full, healthy bank goes lower only when an outage lasts longer or the load on it is heavier, and the outage log says which. **The battery was not failing. It was being asked to carry more.**
+The mechanism shows once the outage readings are beside it. In the thirty days above, the bank is back at 100% within five hours of every outage, so it is not short of recharge time. It ran flat in exactly the four outages that lasted longer than 80 minutes by the readings, and stopped near 37% in the ones of about 40 minutes. A full, healthy bank goes lower only when an outage lasts longer or the load on it is heavier, and the readings say which. **The battery was not failing. It was being asked to carry more.**
 
 That is a conclusion only available from two readings together. Outage frequency alone looks survivable. Battery charge alone looks like an ageing bank due for replacement, which is an expensive and completely wrong diagnosis. Read side by side, they say the supply is the problem and the battery is the symptom.
 
@@ -99,7 +101,7 @@ The direct value is in the arguments it ends. A tenant reporting an unexplained 
 
 Against that:
 
-- The **outage log is evidence** when raising a supply quality problem with a utility or a landlord. A recollection is not; thirty timestamped events with durations are.
+- The **outage log is evidence** when raising a supply quality problem with a utility or a landlord. A recollection is not; sixteen timestamped events with durations are.
 - Reading **battery state against outage frequency** avoids replacing a healthy UPS bank, which is a five figure mistake in a lot of buildings.
 - **Sags, caught by minimum voltage**, explain equipment failures that otherwise get blamed on the equipment. One installation in this fleet was instrumented for exactly that reason and found the supply at fault.
 - The record turns a maintenance conversation from **opinion into arithmetic**, which is the recurring theme of this whole series.
@@ -114,7 +116,7 @@ Against that:
     Record both. Sags live entirely in the minimum and are invisible to the instantaneous reading.
   </Card>
   <Card title="Outage count and duration" icon="approve-check">
-    Count and length separately. Thirty short failures and one long one produce the same availability figure and completely different damage.
+    Count and length separately. Sixteen short failures and one long one produce the same availability figure and completely different damage.
   </Card>
   <Card title="UPS battery state of charge" icon="approve-check">
     Read against outage frequency, never alone. A bank that cannot recover between events looks exactly like a bank that is worn out.
