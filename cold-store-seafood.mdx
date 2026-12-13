@@ -1,10 +1,10 @@
 ---
-title: 'Cold Store Monitoring: Holding Export Seafood at 2.6 °C, and Proving It Held'
+title: 'Cold Store Monitoring: Holding Export Seafood at 2 °C, and Proving It Held'
 description: 'What a monitored seafood cold store measures, how to read its charts, and what a single prevented loss is worth against the cost of watching it.'
 contributors: "sam-macharia"
 pubDate: 2026-06-27
 tags: ["cold-chain", "remote-monitoring", "iot", "food-safety", "cold-storage", "roi", "export"]
-excerpt: "A cold store does not fail loudly. It drifts. By the time anyone opens the door on Monday, the product has spent a weekend somewhere it should never have been, and nothing in the room can tell you how long. This post reads three days from a monitored seafood store, explains what each line means, and works out what catching that drift early is actually worth."
+excerpt: "A cold store does not fail loudly. It drifts. By the time anyone opens the door on Monday, the product has spent a weekend somewhere it should never have been, and nothing in the room can tell you how long. This post reads a week from a monitored seafood store, explains what each line means, and works out what catching that drift early is actually worth."
 heroImage: "https://cdn.siliconwit.com/blog/remote-monitoring/cold-store-seafood.png"
 ---
 
@@ -31,9 +31,11 @@ A cold store does not fail loudly. It drifts. The compressor works a little hard
 
 This installation watches the main cold store of a seafood processing operation. The product is destined for export, which changes the stakes in two ways. The obvious one is value: a store like this holds stock worth far more than the building it sits in. The less obvious one is that an export buyer can reject a consignment on suspicion alone, and without a temperature record, suspicion is all anyone has.
 
-The store runs at a target of about 2.5 °C. Over the readings behind this post it held a mean of **2.57 °C**, never dropped below **1.20 °C**, and its peak never rose above **4.30 °C**. The door was opened 56 times for a total of 74.5 minutes, which averages out at
+The store runs at about 2 °C. Over the week behind this post, Monday 30 November to Sunday 6 December 2026, it held a mean of **1.96 °C**, never dropped below **0.90 °C**, and its peak never rose above **3.60 °C**. The door was opened 124 times for a total of 133 minutes, which averages out at
 
-$$\frac{74.5\ \text{min}}{56\ \text{openings}} = 1.33\ \text{min per opening}$$
+$$\frac{133\ \text{min}}{124\ \text{openings}} = 1.07\ \text{min per opening}$$
+
+A week, not a shorter window, because the compressor's duty moves by several points from one day to the next with the offloads, and the duty is the number the rest of this post depends on. Seven days give it a stable value, with a weekend inside it.
 
 :::note[About this device]
 The charts below come from a SiliconWit reference device: a continuously running installation kept online so anyone can open a populated dashboard for their own industry before connecting equipment of their own. Its readings come from a physics model driven by real weather data, so the daily rhythms and failure behaviour are the ones this equipment would actually produce. The images are captured snapshots; the [live device](https://siliconwit.io/d/cold-store-seafood) keeps moving.
@@ -44,13 +46,13 @@ The charts below come from a SiliconWit reference device: a continuously running
 <InArticleAd />
 
 
-![Internal and peak temperature in a seafood cold store over three days](/device-plots/cold-store-seafood-1.webp)
+![Internal and peak temperature in a seafood cold store over seven days](/device-plots/cold-store-seafood-1.webp)
 
 Two lines, and the gap between them is the interesting part.
 
 **Internal temperature** is the room as the sensor sees it right now. **Peak internal temperature** is the highest value reached within each reporting window. On a healthy store the two track each other closely, separated by the normal sawtooth of the compressor cutting in and out.
 
-What you are looking for is not the average. It is the peaks. Every upward spike is a moment the room was warmer than the average suggests, and product does not care about your average. The spikes here reach about 4 °C and fall back within one cycle, which is the signature of a door opening during work: heat comes in, the compressor answers, the room recovers.
+What you are looking for is not the average. It is the peaks. Every upward spike is a moment the room was warmer than the average suggests, and product does not care about your average. The spikes here reach about 3.5 °C and fall back within one cycle, which is the signature of a door opening during work: heat comes in, the compressor answers, the room recovers.
 
 The signature you do not want looks different. It is a peak that does not fall back, or a slow lift in the whole band over several days. That is a door seal, a low refrigerant charge, or a condenser that needs cleaning, and it is visible in the data long before it is visible in the product.
 
@@ -59,15 +61,15 @@ The signature you do not want looks different. It is a peak that does not fall b
 <InArticleAd />
 
 
-![Compressor duty cycle in a seafood cold store over three days](/device-plots/cold-store-seafood-2.webp)
+![Compressor duty cycle in a seafood cold store over seven days](/device-plots/cold-store-seafood-2.webp)
 
-Compressor duty is the percentage of time the compressor is actually running. Over the three days in this chart it ran for 14.65 hours out of 72.2 elapsed:
+Compressor duty is the percentage of time the compressor is actually running. Over the seven days in this chart it ran for 40.9 hours out of 167.8 elapsed:
 
-$$\text{duty} = \frac{14.65\ \text{h running}}{72.2\ \text{h elapsed}} = 20.3\%$$
+$$\text{duty} = \frac{40.9\ \text{h running}}{167.8\ \text{h elapsed}} = 24.4\%$$
 
-That number is the single best early warning a cold store gives you, because it has somewhere to go. A store holding temperature at 20% duty has four fifths of its capacity in reserve. The same store holding the same temperature at 60% duty is in trouble and the thermometer will not say so.
+That number is the single best early warning a cold store gives you, because it has somewhere to go. A store holding temperature at 24% duty has three quarters of its capacity in reserve. The same store holding the same temperature at 60% duty is in trouble and the thermometer will not say so.
 
-![Panel (a): a healthy store holding 2.6 °C at 20 per cent compressor duty, with 80 per cent of the machine still in reserve. Panel (b): the same store at the same temperature but 80 per cent duty, with almost no reserve left, showing that the thermometer reads identically in both cases](./images/compressor-duty-headroom.svg)
+![Panel (a): a healthy store holding 2.0 °C at 24 per cent compressor duty, with 76 per cent of the machine still in reserve. Panel (b): the same store at the same temperature but 80 per cent duty, with almost no reserve left, showing that the thermometer reads identically in both cases](./images/compressor-duty-headroom.svg)
 
 A store in good condition holds its temperature with duty to spare. As seals age, as ice builds on the evaporator, as the charge drops, the room still holds temperature but the compressor works longer to do it. **Temperature stays flat while duty climbs.** By the time the temperature itself starts moving, the machine has been shouting for weeks.
 
