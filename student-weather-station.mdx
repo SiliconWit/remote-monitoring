@@ -42,19 +42,19 @@ The charts below come from a SiliconWit reference device: a continuously running
 <InArticleAd />
 
 
-![PM2.5, PM10 and nitrogen dioxide over three days, all three rising and falling together](/device-plots/student-weather-station-1.webp)
+![PM2.5, PM10 and nitrogen dioxide over seven days, all three rising and falling together](/device-plots/student-weather-station-1.webp)
 
 Three pollutants on one axis, because they share a unit and because the relationship between them carries most of the teaching.
 
-Over this window PM2.5 averaged **24.1 µg/m³** with a peak of 37.0, PM10 averaged **41.9 µg/m³** with a peak of 63.3, and nitrogen dioxide averaged **20.6 µg/m³** with a peak of 57.7.
+Over this week, 25 July to 1 August 2026, PM2.5 averaged **24.5 µg/m³** with a peak of 37.5, PM10 averaged **42.8 µg/m³** with a peak of 66.1, and nitrogen dioxide averaged **20.5 µg/m³** with a peak of 61.4. A week, because an average that a class will quote as the station's typical value should cover every day of the week, weekend traffic included, and because the week chart further down then shows the same days.
 
-![Panel (a): PM2.5 drawn as a circle wholly inside the PM10 circle, since particles up to 10 micrometres include every particle up to 2.5 micrometres, so a reading of PM2.5 above PM10 is physically impossible. Panel (b): the two as bars, 24.1 against 41.9 micrograms per cubic metre, giving a fine fraction of 0.57 that points at combustion rather than coarse dust](./images/pm-subset-and-ratio.svg)
+![Panel (a): PM2.5 drawn as a circle wholly inside the PM10 circle, since particles up to 10 micrometres include every particle up to 2.5 micrometres, so a reading of PM2.5 above PM10 is physically impossible. Panel (b): the two as bars, 24.5 against 42.8 micrograms per cubic metre, giving a fine fraction of 0.57 that points at combustion rather than coarse dust](./images/pm-subset-and-ratio.svg)
 
 The first thing to notice is that PM2.5 is always below PM10, and that this is not a coincidence or a calibration artefact. PM10 is defined as particles up to 10 micrometres, which **includes** everything counted as PM2.5. One is a subset of the other, so PM2.5 exceeding PM10 would be physically impossible and is an immediate sign of a fault. That single check is worth teaching on its own: some errors are detectable from internal consistency, with no reference instrument needed at all.
 
 The second is the ratio:
 
-$$\frac{\text{PM}_{2.5}}{\text{PM}_{10}} = \frac{24.06\ \mu\text{g/m}^3}{41.91\ \mu\text{g/m}^3} = 0.57$$
+$$\frac{\text{PM}_{2.5}}{\text{PM}_{10}} = \frac{24.48\ \mu\text{g/m}^3}{42.81\ \mu\text{g/m}^3} = 0.57$$
 
 A high fine fraction points at combustion, which is traffic, generators or burning. A low fine fraction points at coarse material, which is dust, construction or soil. The ratio says something about the **source** that neither number says alone.
 
@@ -65,7 +65,7 @@ A high fine fraction points at combustion, which is traffic, generators or burni
 
 ![PM2.5 over a week, showing the daily cycle repeating](/device-plots/student-weather-station-week-1.webp)
 
-Here is a week of PM2.5 from the same station, and it is the more useful chart for a class.
+Here is PM2.5 alone over the same week, and it is the more useful chart for a class.
 
 A single reading of 24 µg/m³ is not a result. It cannot distinguish between a genuinely polluted morning, a normal afternoon, a sensor reading 30% high, and a board sitting too close to a car park. All four produce a number and the number looks identical.
 
