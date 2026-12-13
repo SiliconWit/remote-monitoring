@@ -1,6 +1,6 @@
 ---
 title: 'The Load That Runs When Nobody Is There'
-description: 'A 37 kW plant compressor draws 15.8% of its rated load through the night with the factory closed and nothing connected drawing air. That is the leak bill, and it is 15.4% of everything the compressor costs.'
+description: 'A 37 kW plant compressor draws 15.7% of its rated load through the night with the factory closed and nothing connected drawing air. That is the leak bill, and it is 15.2% of everything the compressor costs.'
 contributors: "sam-macharia"
 pubDate: 2026-06-20
 tags: ["manufacturing", "remote-monitoring", "iot", "energy-efficiency", "compressed-air", "leak-detection", "base-load"]
@@ -37,55 +37,55 @@ The owner's reason for instrumenting it is blunt: compressed air costs them more
 The charts below come from a SiliconWit reference device: a continuously running installation kept online so anyone can open a populated dashboard for their own industry before connecting equipment of their own. Its readings come from a physics model driven by real weather data, so the daily rhythms and failure behaviour are the ones this equipment would actually produce. The images are captured snapshots; the [live device](https://siliconwit.io/d/plant-air-compressor) keeps moving.
 :::
 
-Every figure in this post is measured within one fixed window, **28 May to 7 August 2026**, which is the window the charts show. Naming it matters: these devices keep running, so a claim about "the last ten weeks" stops being true the week after it is written, while a claim about a named window stays checkable against the chart above it forever.
+Every figure in this post is measured within one fixed window, the thirty days from **7 November to 6 December 2026**, which is the window the charts show. Thirty days, because the cost below is worked out by the month, and because a month of nights makes the night load an average of thirty readings of the same thing, not the reading of one quiet night. Naming it matters: these devices keep running, so a claim about "the last month" stops being true the week after it is written, while a claim about a named window stays checkable against the chart above it forever.
 
 ## The shift is obvious. Look underneath it.
 
 <InArticleAd />
 
 
-![Compressor load in kilowatts across three days, rising to a working band through each shift and falling to a lower but clearly non-zero band overnight](/device-plots/plant-air-compressor-shift-1.webp)
+![Compressor load in kilowatts across thirty days, rising to a working band through each shift and falling to a lower but clearly non-zero band overnight](/device-plots/plant-air-compressor-shift-1.webp)
 
-Three days of load. The shape is exactly what you would expect: the compressor works through the day, and drops back at night.
+Thirty days of load. The shape is exactly what you would expect: the compressor works through each day, and drops back every night.
 
 It does not drop to zero.
 
 Averaged across the reporting windows between 22:00 and 06:00, when the plant is shut:
 
-$$\bar{P}_{\text{night}} = 5.85\ \text{kW} \qquad \text{against a rated} \qquad 37\ \text{kW}$$
+$$\bar{P}_{\text{night}} = 5.80\ \text{kW} \qquad \text{against a rated} \qquad 37\ \text{kW}$$
 
-$$\frac{5.85}{37} = 15.8\%\ \text{of rated load, with nobody in the building}$$
+$$\frac{5.80}{37} = 15.7\%\ \text{of rated load, with nobody in the building}$$
 
 For comparison, the same compressor between 09:00 and 18:00, with the plant running and drawing air:
 
-$$\bar{P}_{\text{day}} = 16.55\ \text{kW} = 44.7\%\ \text{of rated}$$
+$$\bar{P}_{\text{day}} = 16.27\ \text{kW} = 44.0\%\ \text{of rated}$$
 
-Nothing is switched on at night. No tool is running, no cylinder is actuating, no line is being blown down. The compressor is holding pressure in a sealed system, and a sealed system that needs 5.85 kW to stay sealed is not sealed.
+Nothing is switched on at night. No tool is running, no cylinder is actuating, no line is being blown down. The compressor is holding pressure in a sealed system, and a sealed system that needs 5.80 kW to stay sealed is not sealed.
 
 ## The counter that makes it a number
 
 <InArticleAd />
 
 
-![Cumulative energy in kilowatt hours across the same three days, climbing steeply through each shift and continuing to climb, more slowly but without pausing, through every night](/device-plots/plant-air-compressor-shift-2.webp)
+![Cumulative energy in kilowatt hours across the same thirty days, climbing steeply through each shift and continuing to climb, more slowly but without pausing, through every night](/device-plots/plant-air-compressor-shift-2.webp)
 
 This is the energy counter over the same window. It climbs steeply during the shift, as it should. The part worth looking at is what it does between the shifts: it keeps climbing. It never goes flat.
 
-Over thirty days of readings inside that window the counter moved
+Over the thirty days of the window the counter moved
 
-$$45{,}165 - 36{,}023 = 9{,}142\ \text{kWh}$$
+$$82{,}082 - 72{,}947 = 9{,}135\ \text{kWh}$$
 
 and the overnight portion of that, at eight closed hours a day, is
 
-$$5.85\ \text{kW} \times 8\ \text{h} = 46.8\ \text{kWh per night}$$
+$$5.80\ \text{kW} \times 8\ \text{h} = 46.4\ \text{kWh per night}$$
 
-$$46.8 \times 30 = 1{,}404\ \text{kWh in the month}$$
+$$46.4 \times 30 = 1{,}392\ \text{kWh in the month}$$
 
 which as a share of everything the compressor consumed is
 
-$$\frac{1{,}404}{9{,}142} = 15.4\%$$
+$$\frac{1{,}392}{9{,}135} = 15.2\%$$
 
-Roughly one kilowatt hour in every six and a half went into a factory that was closed. That figure excludes weekends and any part of the working day when the plant is idle but the compressor is not, so it is the conservative version.
+Roughly one kilowatt hour in every six and a half went into a factory that was closed. That figure leaves out any part of the working day when the plant is idle but the compressor is not, so it is the conservative version.
 
 ## Why leaks are the fault worth hunting
 
@@ -111,9 +111,9 @@ The fix is also unusually cheap. Leaks concentrate in couplings, quick-release f
 
 The numbers below are a worked example, not a promise. Put your own tariff in.
 
-At 1,404 kWh a month the annual figure is
+At 1,392 kWh a month the annual figure is
 
-$$1{,}404 \times 12 = 16{,}848\ \text{kWh per year}$$
+$$1{,}392 \times 12 = 16{,}704\ \text{kWh per year}$$
 
 Apply your own cost per kilowatt hour. Whatever that number is, it recurs every year until somebody fixes the fittings, and it has been recurring for as long as the compressor has been installed.
 
