@@ -16,6 +16,7 @@ import BionicText from '../../../../components/BionicText.astro';
 import TailwindWrapper from '../../../../components/TailwindWrapper.jsx';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/starlight/components';
+import LessonAudio from '../../../../components/LessonAudio.astro';
 
 <UniversalContentContributors 
   contributors={frontmatter.contributors}
@@ -26,6 +27,8 @@ import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/sta
 import RemoteMonitoringComments from '../../../../components/remote-monitoring/RemoteMonitoringComments.astro';
 
 Compressed air feels free at the point of use. You open a valve and air comes out. Nothing meters it, nobody is billed for it, and a hiss in a fitting is the most ignorable fault in any factory, because it costs nothing to leave and nothing visibly happens when you do. The bill arrives somewhere else entirely, on a line called electricity, attached to a machine in a different room. #Manufacturing #RemoteMonitoring #EnergyEfficiency
+
+<LessonAudio src="/media/lesson-audio/remote-monitoring/compressed-air-leaks-cost-ad34844d.mp3" minutes={5} />
 
 ## The installation
 
