@@ -1,0 +1,316 @@
+---
+title: 'Quiet, or Switched Off? What a Bird Feeder Camera Can Count'
+description: 'A camera on a balcony feeder found 105 visits in eight weeks. It kept no record of when it was watching, so on 25 of 57 days nobody can say whether the birds stayed away or the camera did. Event monitoring, a detector you can measure, and what the visits say about the birds.'
+contributors: "sam-macharia, maxmillian-mwenda"
+pubDate: 2026-12-14
+tags: ["wildlife", "remote-monitoring", "machine-learning", "object-detection", "camera", "event-monitoring", "privacy"]
+excerpt: "You want to know which birds come to your feeder and when, without sitting at the window. A camera that records all day gives you hours of empty video. A camera that records only the visits gives you a short list, and a new question: when the list is empty, did nothing come, or was nothing watching? This case reads eight weeks of a real feeder camera: how it decides it saw a bird, how often it is wrong, and what 105 visits can and cannot say about the birds."
+heroImage: "/device-plots/bird-feeder-days-1.webp"
+---
+
+import TawkWidget from '../../../../components/TawkWidget.astro';
+import UniversalContentContributors from '../../../../components/UniversalContentContributors.astro';
+import InArticleAd from '../../../../components/InArticleAd.astro';
+import Copyright from '../../../../components/Copyright.astro';
+import BionicText from '../../../../components/BionicText.astro';
+import TailwindWrapper from '../../../../components/TailwindWrapper.jsx';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/starlight/components';
+
+<UniversalContentContributors 
+  contributors={frontmatter.contributors}
+/>
+
+
+
+import RemoteMonitoringComments from '../../../../components/remote-monitoring/RemoteMonitoringComments.astro';
+
+You put up a bird feeder because you want to know who comes and when. You cannot sit at the window all day. A camera that records all day gives you thirteen hours of daylight video for every day, with a few minutes of birds somewhere inside it. The useful record is the other way round: one line for every visit, with the time, how many birds came and how long they stayed, and a short clip you can watch. That record has a weakness a video does not have. When the list is empty, you cannot tell whether nothing came or nothing was watching. #RemoteMonitoring #MachineLearning #Birds
+
+## The installation
+
+A laser-cut plywood feeder hangs from a balcony rail in Kenya, with rice in its tray. A small USB camera, 640 by 480 pixels with its own microphone, looks at it. The camera is plugged into an ordinary laptop. The laptop runs a detector that looks for birds, records a clip when one comes, and sends one reading for each visit to a public page on siliconwit.io.
+
+:::note[About this device]
+The other cases in this course read reference devices driven by a physics model. This one is real: a real feeder, real birds, and a real camera that misses some birds and is fooled by other things, which is part of what this case is about. The charts below are drawn from its record as it stood on 14 December 2026. The [live page](https://siliconwit.io/d/bird-feeder) keeps adding visits. The camera's view also takes in a public road, so no picture leaves the laptop until it is cut down to the feeder and the faces and number plates still in it are blurred.
+:::
+
+Every figure in this case comes from one fixed record, **19 October to 14 December 2026**: 109 readings. Of these, 105 are visits the camera found by itself and 4 are recordings someone started by hand, which the counts below leave out. Times are Nairobi time (UTC+3). You can [download the record](/media/learn/remote-monitoring/bird-feeder-visits.csv) and check the numbers with the short script near the end.
+
+## Record the visit, not the day
+
+<InArticleAd />
+
+
+Fifty seven days of daylight, from 06:00 to 19:00, is 741 hours. The camera saw birds for about 22 minutes of that: from the first sighting to the last in each visit, added over all 105 visits. Recording everything would keep about 34 hours of empty video for every minute of birds. So the camera records **events**: it watches all the time, and keeps only the moments a bird is there.
+
+Event recording has two problems that continuous recording does not have.
+
+The first is time. The detector checks the picture 0.5 to 2 times a second, and it starts a clip only when 2 of the last 3 checks agree that a bird is there. By then the bird has landed. A clip that starts at that moment misses the landing, which is the best part.
+
+![Panel (a): the detector becomes sure a moment after the bird lands, so a clip that starts then misses the landing. Panel (b): the camera keeps the last 20 seconds of video in memory all the time, written over again and again, so the clip can start 8 seconds before the detector was sure and the landing is included](./images/pre-roll-ring-buffer.svg)
+
+The fix is a **ring buffer**. The camera always keeps the last 20 seconds of video in memory, in short pieces, and writes over the oldest piece as each new one arrives. When the detector is sure, the clip is joined from the pieces already in memory, so it starts 8 seconds before the bird was noticed. Nothing is written to the disk until there is a bird. The same idea appears in a flight recorder and in a power quality meter that keeps the cycles before a voltage sag.
+
+The second problem is the meaning of "a visit". A bird hops behind the feeder and comes back. A second bird lands as the first one leaves. The camera's rule is that a visit ends when no bird has been seen for 30 seconds. That number is a design choice, and it changes the count, as the section on bursts below shows.
+
+Each visit sends one small reading, under 100 bytes:
+
+- **birds**: the most birds seen at once in the visit;
+- **visit_s**: seconds from the first sighting to the last, not the length of the clip;
+- **song**: the share of the visit with sound in the 2 to 8 kHz band, where most small birds sing. It is an estimate, not a recognition of the singer;
+- **visits_today**: visits since midnight.
+
+A value the camera could not measure honestly is left out of the reading, never sent as zero. A zero would draw a false point on every chart.
+
+## Quiet, or switched off?
+
+<InArticleAd />
+
+
+![Visits per day from 19 October to 14 December 2026: one or two on most days until late November, none on many days, then between 3 and 12 a day from 6 December. A grey square marks each of the 25 days with no visit recorded. A shaded band near 1 December marks when the feeder was tied to the rail, and a dashed line on 10 December marks a change to the detector](/device-plots/bird-feeder-days-1.webp)
+
+On 25 of the 57 days in this record there is no visit. Look at the grey squares and try to say on which of those days the birds stayed away.
+
+You cannot, and neither can we. Until 14 December the camera sent a reading only when a bird came. A day with no reading looks the same whether the birds stayed away, the laptop was closed, the camera was unplugged, or the detector missed every bird. The seven empty days from 1 to 7 November could be any of these. So could the four from 29 November to 2 December.
+
+![Panel (a): readings arrive only when a bird comes, so a quiet morning and a dead camera leave the same gap. Panel (b): a heartbeat every 4 minutes in daylight; heartbeats with no visits mean the birds stayed away, and a gap in the heartbeats means the camera stopped](./images/quiet-or-off-heartbeat.svg)
+
+The fix costs almost nothing. Since 14 December the camera sends a **heartbeat** every 4 minutes in daylight. It carries only `visits_today`, never `birds: 0`, so the charts still show visits only. Its job is to arrive. Thirteen hours of daylight make
+
+$$\frac{13 \times 60\ \text{min}}{4\ \text{min}} = 195\ \text{heartbeats a day}$$
+
+each under 100 bytes, so less than 20 kB a day. The public page now shows "Not reporting" after 5 minutes without any data. A quiet morning with heartbeats means no birds. A gap in the heartbeats means the camera stopped, and only from that day on can an empty day be counted as an empty day.
+
+This is the same trap as [a gas detector that reads zero](/learn/remote-monitoring/gas-detector-reads-zero/): silence carries information only when the device also says it is alive. Every monitor that reports on events has it: a gate counter, a door contact on a cold room, a pump that reports only when it starts.
+
+## How the camera decides it saw a bird
+
+<InArticleAd />
+
+
+The detector is YOLO11, a neural network trained on COCO, a public set of photos in which people have drawn a box around every object of 80 kinds. "Bird" is one kind. "Person", "car", "dog" and "motorcycle" are others. In one pass over the picture the network proposes boxes, and for each box a score for each kind. The score for "bird" is the **confidence**: 0.84 means the network is fairly sure, 0.3 means it is guessing.
+
+Two steps turn these scores into a decision:
+
+- a **threshold**: keep only boxes whose confidence is above a chosen value;
+- **non-maximum suppression**: the network often draws several boxes on one bird, so keep the most confident box and drop any other box that overlaps it by more than a set share. The overlap is measured as intersection over union:
+
+$$\text{IoU} = \frac{\text{area where the two boxes overlap}}{\text{area covered by either box}}$$
+
+A small camera makes this hard. At 640 by 480, a person walking on the road behind the feeder is a few dozen pixels tall, and a small dark shape at that size can score 0.6 to 0.7 as a bird. So the camera adds three checks of its own. A bird must be seen in 2 of the last 3 checks. It must move: a box that sits in the same place for about 5 minutes is learned as a fixed spot and ignored. And before a clip starts, the area around each candidate is cut out, enlarged, and checked again. Enlarged, a distant walker is seen as a person, while a real bird stays a bird.
+
+### Measuring the detector on its own record
+
+A detector is a measuring instrument, and like any instrument it can be checked. We checked this one against its own photos:
+
+1. Take the best photo of every visit: 105 photos.
+2. Run the detector on each photo at a low threshold, 0.25, on the whole picture and on four enlarged quarters of it, and merge boxes that overlap.
+3. Cut every box out, enlarge it, put all the cut-outs on one sheet, and label each one by eye: a real bird, not a bird, or cannot tell. Keep the labels in a file beside the boxes, so anyone can check them.
+4. Count, for each threshold, how many of the boxes above it are birds.
+
+The detector drew **223 boxes** that it called a bird. By eye: **98 real birds**, 85 marks on the rail, 17 boxes on the cord that ties the feeder down, 16 people, 1 dog and 1 other thing. Five could not be told.
+
+![A close view of the balcony rail with three boxes the detector called a bird: a sparrow at confidence 0.84, and two patches of peeling paint on the rail at 0.67 and 0.44 that have the size and colour of a small bird](/device-plots/bird-feeder-rail-marks-1.webp)
+
+The rail marks are the largest group, and the photo shows why. Peeling paint on a white rail, at this size, has the outline of a small brown bird. The same marks appear in photo after photo, because they never move. That is what the camera's fixed spot rule is for.
+
+![Boxes the detector called a bird, grouped by confidence. Below 0.5 almost all are marks on the rail or the feeder's tie cord, with 2% and 3% real birds. From 0.5 to 0.7, 18% are birds. From 0.7 to 0.85, 65% are birds and most of the rest are people. At 0.85 and over, 99% are birds](/device-plots/bird-feeder-boxes-1.webp)
+
+The share of boxes that are really birds is the **precision**:
+
+$$\text{precision} = \frac{\text{boxes on real birds}}{\text{boxes on real birds} + \text{boxes on other things}}$$
+
+| Keep boxes at or above | Real birds | Other things | Precision | Birds kept, of the 98 |
+|---|---|---|---|---|
+| 0.25 | 98 | 120 | 45% | 98 |
+| 0.35 | 97 | 69 | 58% | 97 |
+| 0.5 | 96 | 31 | 76% | 96 |
+| 0.7 | 91 | 8 | 92% | 91 |
+| 0.85 | 78 | 1 | 99% | 78 |
+
+A higher threshold buys precision with birds. At 0.85, 78 of every 79 boxes are birds, but 20 of the 98 birds the detector found are gone. At 0.5 it keeps 96 of them, but one box in four is something else. There is no free setting: you choose which error you would rather have.
+
+The last column is not the **recall**, the share of all real birds the detector finds. Every photo here was kept because a bird had been found in it, so the birds it never saw are not in the sample. To measure recall, label frames taken at fixed times through the day, whether or not anything was detected, mark every bird in them, and count how many the detector found. The app's own tests measured one part of this: on 74 visits with real birds, the close-up check passed 64 of them, and after a change on 10 December it passed 72. That is a recall of 86% raised to 97% for that one step.
+
+Above 0.7, the marks and the cord are gone. What remains are people and a dog, scored as birds at up to 0.86. A higher threshold does not remove them, so they need a different rule.
+
+## People win over birds
+
+<InArticleAd />
+
+
+Behind the feeder is a public road with people, cars and motorbikes. The best photos of **11 of the 105 visits show no bird at all**. In most of them what the detector took for a bird was a person on the road; in one it was a dog on the grass. All 11 are from before 10 December. None of the 30 visits since then has one.
+
+For a public page this is more than an error in a count. The privacy rule here is the one street-level map pictures use: blur faces and number plates, and leave the rest sharp. Inside the cut-down picture, the camera blurs only the head and face of a person (the top third of the box, or the whole figure when the person is far and small), the head of a rider, and the lower part of a vehicle, where the plate is. The blur is soft, never a black box, and it is never put on a bird.
+
+Now put the two rules together. If a box is both "bird" and "person", which one wins? The two possible errors do not cost the same. A bird taken for a person gets a blurred head, and the photo is a little worse. A person taken for a bird stays sharp, and a stranger's face is on a public page. Kenya's Data Protection Act 2019, like the GDPR in Europe, treats a face that can be recognised as personal data. So **people win**: a bird box lying more than 30% inside a person or vehicle box with confidence 0.25 or more is not a bird, and a "bird" that the enlarged second look does not confirm is blurred as a small, far person.
+
+When two errors cost different amounts, set the rule by the expensive one. That holds for a feeder camera and for a camera at a gate.
+
+## What the visits say about the birds
+
+<InArticleAd />
+
+
+### When they come
+
+![Visits by hour of the day, Nairobi time, with the weeks to 5 December and the nine days from 6 December stacked. Before December most visits came at 06:00 and 07:00; from 6 December most came at 15:00 to 17:00. No visit at 18:00](/device-plots/bird-feeder-hours-1.webp)
+
+Taken together, the 105 visits have two peaks: 20 visits between 06:00 and 08:00, and 26 between 16:00 and 18:00, with only 7 between 08:00 and 10:00. That is the pattern often described for small birds, which feed hard after the night and again before it.
+
+Split the record at 6 December and the picture changes. Before it, 13 of 42 visits came in the first two hours and only 4 in the late afternoon. From 6 December, 7 of 63 came in the first two hours and 22 in the late afternoon. The two peaks of the whole record come from **different weeks**. Pooling hid that. With only 63 visits in nine days, we cannot say whether the birds changed their habits, or whether something else changed in the same weeks.
+
+No visit came after 18:00 on any day. Sunset is near 18:40 at this time of year. The record cannot say whether the birds had gone to roost or whether the camera could no longer see them in the fading light.
+
+### Are they getting used to the feeder?
+
+Small birds are wary of anything new, and house sparrows can be very cautious. Data from Cornell's FeederWatch volunteers suggests that birds take about 10 days, between 5 and 18, to start using a new feeder. The chart of visits per day above seems to show the same thing, slower:
+
+- 19 October to 28 November: 41 visits, on 22 of the 41 days. On a day with any visit, 1.9 visits.
+- 29 November to 5 December: 1 visit.
+- 6 to 14 December: 63 visits, at least 3 every day, 7.0 a day.
+
+It is tempting to read that as seven weeks to get used to the feeder. The record does not support it, for three reasons, all in the same fortnight:
+
+1. Nobody knows when the camera was off. Some of the empty days may have had birds.
+2. The feeder changed. It swung in the wind at first, and a tie from its floor to the rail first appears in the photos on 3 December (it is not there on 28 November). The camera's view also moved. To a wary bird, a changed feeder is a new feeder.
+3. The detector changed on 10 December, to catch faint and close-up birds more reliably.
+
+The third one at least can be ruled out as the cause of the rise: the 4 days from 6 to 9 December, before the change, already had 33 visits. The other two cannot be separated. This is why a monitoring record needs a **change log**: the date of every change to the device, the site and the software, written down when it happens. We had to find the date of the tie by looking through photos.
+
+### Do they arrive at random?
+
+![Daylight hours from 7 to 14 December grouped by how many visits they had. 71 hours had none where 59 would be expected if visits came at random at the same average rate; 2 hours had five or more where almost none would be expected](/device-plots/bird-feeder-hours-random-1.webp)
+
+From 7 to 14 December there were 59 visits in 104 daylight hours, an average of 0.567 an hour. If visits came at random and independently, at that steady rate, the number in each hour would follow a Poisson distribution, and the share of hours with no visit would be $e^{-0.567}$, which by chance is also 0.567:
+
+$$104 \times e^{-0.567} = 104 \times 0.567 = 59\ \text{empty hours}$$
+
+There were **71**. And where a random feeder would have five or more visits in an hour about 0.03 times in these eight days, this one did it twice, once with 9. For a Poisson count the variance equals the mean; here the variance is 2.6 times the mean.
+
+Visits come in **bursts**. 23 of the 51 gaps between one visit and the next on the same day were under 10 minutes, where random arrivals would give about 5. A bird eats, leaves, and comes back; or several birds take turns.
+
+That brings back the definition of a visit. With the 30 second rule, these eight days had 59 visits. Join any two visits less than 10 minutes apart and they had 36. Both numbers are honest. They count different things, and a chart that says "visits" must say which.
+
+### How many at once, how long, and how loud
+
+The length of each visit was measured again from its clip, checking two frames a second: from the first frame with a bird to the last. 101 of the 105 visits have a length; in the other 4, no frame kept a bird after the checks. Half the visits lasted 8 seconds or less, 54 lasted under 10 seconds, and the longest lasted 64 seconds. Added together they make 1,299 seconds, the 22 minutes above.
+
+The birds came mostly alone: 96 of the 105 visits had one bird at a time, 8 had two and 1 had three. The song share was small: half the visits had birdsong in 4% of the time or less, and 12 of 103 had none. Its median was 6.0% for visits before 09:00, 4.0% from 09:00 to 16:00, and 6.5% after 16:00, which is no clear difference. The estimate counts any sound in the 2 to 8 kHz band, so a squeaky gate on the road counts too.
+
+## What eight weeks of one feeder cannot tell you
+
+<InArticleAd />
+
+
+Be clear about the limits before anyone quotes these numbers.
+
+- **Which birds.** The detector knows "bird", not the kind of bird. The photos show mostly sparrows. To count by kind, label a sample of photos by hand, then train a classifier on them, or use sound recognition for the calls.
+- **Seasons.** Eight weeks is one short season. Breeding, rains and food elsewhere change visits through the year. A full year is the least that shows them.
+- **Weather.** There is no weather sensor at the feeder. A free historical weather archive, joined to the visits by date and hour, would show whether rain or wind keeps the birds away.
+- **A control.** One feeder cannot separate the birds' habits from changes at this feeder. A second feeder nearby, left unchanged, or the planned new feeder put up beside the old one, gives a comparison.
+- **When the camera was watching.** Solved from 14 December by the heartbeat, and only from then on.
+
+The visit readings are kept without an age limit, so the record can grow into the year it needs. The photos are kept up to a count and a size, and the oldest go only when new ones need the room.
+
+## Check it yourself
+
+<InArticleAd />
+
+
+The record is one CSV file with a row for each reading: `local_time`, `kind` (`visit`, or `by hand`), `birds`, `visit_s` and `song`. Save [bird-feeder-visits.csv](/media/learn/remote-monitoring/bird-feeder-visits.csv) next to this script and run it with any Python 3. It uses only the standard library.
+
+```python
+import csv, math, statistics
+from collections import Counter
+from datetime import datetime
+
+rows = list(csv.DictReader(open("bird-feeder-visits.csv")))
+visits = [datetime.strptime(r["local_time"], "%Y-%m-%d %H:%M:%S")
+          for r in rows if r["kind"] == "visit"]
+print(len(rows), "readings,", len(visits), "visits the camera found itself")
+
+by_hour = Counter(t.hour for t in visits)
+print("visits by hour:", {h: by_hour[h] for h in range(6, 19)})
+
+# the last eight days, 7 to 14 December: visits in each daylight hour
+late = [t for t in visits if t >= datetime(2026, 12, 7)]
+per_hour = Counter((t.date(), t.hour) for t in late)
+counts = [per_hour[(d, h)] for d in sorted({t.date() for t in late}) for h in range(6, 19)]
+mean = statistics.mean(counts)
+var = statistics.pvariance(counts)
+print(f"{len(counts)} hours, mean {mean:.3f} visits an hour, variance {var:.3f}")
+print(f"variance / mean = {var / mean:.2f}  (about 1 if visits came at random)")
+print(f"empty hours: {counts.count(0)} seen, {len(counts) * math.exp(-mean):.1f} if random")
+
+gaps = [(b - a).total_seconds() / 60 for a, b in zip(late, late[1:]) if a.date() == b.date()]
+print(f"{sum(g < 10 for g in gaps)} of {len(gaps)} gaps between visits are under 10 minutes")
+```
+
+It prints:
+
+```text
+109 readings, 105 visits the camera found itself
+visits by hour: {6: 9, 7: 11, 8: 5, 9: 2, 10: 8, 11: 10, 12: 7, 13: 9, 14: 9, 15: 9, 16: 12, 17: 14, 18: 0}
+104 hours, mean 0.567 visits an hour, variance 1.476
+variance / mean = 2.60  (about 1 if visits came at random)
+empty hours: 71 seen, 59.0 if random
+23 of 51 gaps between visits are under 10 minutes
+```
+
+Try changing the 10 minute gap, or the date the window starts, and see how much the answers move.
+
+## The same record, at work
+
+<InArticleAd />
+
+
+A feeder is a gentle example, and the record behind it is the one a site needs. A truck at a gate, a person at a borehole, a door left open on a cold room: each is an event. Each needs a detector whose errors you have measured, a heartbeat so that silence means something, a clear rule for what counts as one event, and, where a camera sees people, a rule that their privacy wins.
+
+## What to measure if you run one of these
+
+<InArticleAd />
+
+
+<CardGrid>
+  <Card title="Each event, with its time" icon="approve-check">
+    One small reading per event, sent when it ends. Write down the rule for when one event ends and the next begins.
+  </Card>
+  <Card title="A heartbeat" icon="approve-check">
+    A tiny reading every few minutes while the device should be working, so an empty hour can be told from a dead one.
+  </Card>
+  <Card title="A labelled sample" icon="approve-check">
+    A few hundred detections labelled by eye. It turns "the camera is good" into a precision you can quote, and shows which threshold to use.
+  </Card>
+  <Card title="A change log" icon="approve-check">
+    The date of every change to the device, the site and the software. Without it, a rise in the count has no cause you can name.
+  </Card>
+</CardGrid>
+
+## Related lessons and cases
+
+<InArticleAd />
+
+
+Precision, recall and the trade between them are worked through for a factory test in [classification: yes or no decisions](/education/ml-ai-fundamentals/classification-yes-or-no/), and a camera that classifies on a small board is built in [camera image classification on the ESP32](/education/edge-ai-tinyml/camera-image-classification-esp32/). Empty days and gaps in a record are the subject of [missing data and outliers](/education/statistics-time-series/missing-data-outliers/). Why a rise in visits cannot be credited to one cause when three things changed at once is set out in [correlation, causation and evidence](/education/critical-thinking-engineers/correlation-causation-evidence/).
+
+Among the cases, [a detector that reads zero](/learn/remote-monitoring/gas-detector-reads-zero/) is the same question of a silent device, asked of a gas alarm. [Built by a class, left public](/learn/remote-monitoring/student-weather-station/) is another small real setup kept online, and argues that a reading means something only against a comparison.
+
+## See it running
+
+<InArticleAd />
+
+
+The live page shows each visit as it arrives, with its best photo and the count for the day. The [build page](/build/bird-feeder-camera/) shows how to make the feeder and set up a camera of your own. To put your own camera or sensor on a page like this one, you can [send readings without creating an account](https://siliconwit.io/try) and see them arrive in a couple of minutes, or read [how to connect a first device](/product-development/siliconwit-io/getting-started-with-siliconwit-io/).
+
+<LinkButton href="https://siliconwit.io/d/bird-feeder" variant="minimal">Open the feeder's live page</LinkButton>
+<LinkButton href="https://siliconwit.io" variant="primary">Monitor your own equipment</LinkButton>
+
+<RemoteMonitoringComments />
+
+
+
+<InArticleAd />
+<TawkWidget />
+<Copyright />
