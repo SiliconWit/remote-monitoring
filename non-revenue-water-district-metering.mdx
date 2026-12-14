@@ -16,6 +16,7 @@ import BionicText from '../../../../components/BionicText.astro';
 import TailwindWrapper from '../../../../components/TailwindWrapper.jsx';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/starlight/components';
+import LessonAudio from '../../../../components/LessonAudio.astro';
 
 <UniversalContentContributors 
   contributors={frontmatter.contributors}
@@ -26,6 +27,8 @@ import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/sta
 import RemoteMonitoringComments from '../../../../components/remote-monitoring/RemoteMonitoringComments.astro';
 
 A treatment plant knows exactly how much water it sent out. The billing system knows exactly how much was paid for. Subtract one from the other and you have the most useless important number in the industry: a single figure, for a whole town, describing water that went somewhere. It is a real loss and you cannot act on it, because it does not say where, and you cannot dig up a town to find out. #Water #RemoteMonitoring #NonRevenueWater
+
+<LessonAudio src="/media/lesson-audio/remote-monitoring/non-revenue-water-district-metering-72722dd9.mp3" minutes={5} />
 
 ## The problem the number describes
 
