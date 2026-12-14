@@ -16,6 +16,7 @@ import BionicText from '../../../../components/BionicText.astro';
 import TailwindWrapper from '../../../../components/TailwindWrapper.jsx';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/starlight/components';
+import LessonAudio from '../../../../components/LessonAudio.astro';
 
 <UniversalContentContributors 
   contributors={frontmatter.contributors}
@@ -26,6 +27,8 @@ import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/sta
 import RemoteMonitoringComments from '../../../../components/remote-monitoring/RemoteMonitoringComments.astro';
 
 Almost every other installation in this series is monitored to protect a physical thing: a pump, a consignment, a room full of stock. This one is monitored to protect a conclusion. The equipment is cheap by laboratory standards and the contents are worth very little. What is at risk is whether anybody can believe the result. #Research #RemoteMonitoring #DataIntegrity
+
+<LessonAudio src="/media/lesson-audio/remote-monitoring/laboratory-incubator-0d1160da.mp3" minutes={5} />
 
 ## The installation
 
