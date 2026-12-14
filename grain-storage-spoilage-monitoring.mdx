@@ -1,6 +1,6 @@
 ---
 title: 'The Silo Never Got Hot: Reading Spoilage in the Air Instead'
-description: 'Temperature inside this grain silo stayed inside its ordinary range all season. Carbon dioxide went to 5.7 times its baseline. Only one of those two readings is about the grain.'
+description: 'Temperature inside this grain silo swung about 11 °C with the weather. Carbon dioxide rose to about 2,000 ppm every morning and cleared every afternoon. Read against its own daily rhythm, the air is the reading that would show spoiling grain.'
 contributors: "sam-macharia"
 pubDate: 2026-06-18
 tags: ["agriculture", "remote-monitoring", "iot", "grain-storage", "post-harvest", "food-safety", "aflatoxin"]
@@ -60,27 +60,19 @@ Humidity is more informative, because moisture is what starts the process. It is
 <InArticleAd />
 
 
-![Carbon dioxide across the same seventy one days, sitting near four hundred parts per million for extended periods and rising into distinct episodes that reach well over two thousand](/device-plots/grain-storage-silo-co2-2.webp)
+![Carbon dioxide across the same seventy one days, rising every night to about two thousand parts per million and falling back to about four hundred every afternoon, with no steady climb in the daily peak](/device-plots/grain-storage-silo-co2-2.webp)
 
-Same silo, same season, the air between the grains.
+Same silo, same season, the air between the grains. It has a rhythm, and it is the same every day. In the evening it is back at outdoor air, between **375 and 400 ppm** on every one of the 72 days. Through the night, while the air in the heap is still, it builds by about 160 ppm an hour, to a peak near **09:00** that averaged about **1,980 ppm**. Then the day's air exchange clears it, and by 17:00 it is back near 400.
 
-Baseline sits at about **410 ppm**, which is roughly outdoor air, and that is exactly what quiet grain should read. Then there are episodes. The largest reached **2,350 ppm**:
+That rhythm is the grain and the life in it breathing, every day, sound or not. Carbon dioxide builds when the air is still and clears when it moves. The device raised a "CO2 high" alert on each of the 72 days, because its limit sits below the normal morning peak. As with any alert that fires every day, nobody reads it after the first week.
 
-$$\frac{2{,}350}{410} = 5.7\times \text{ the baseline}$$
+So one high reading says nothing. What spoilage would change is the rhythm itself: a wet pocket breathes many times faster, so the morning peak would climb week after week, and the evening low would stop coming back to outdoor air. Read that way, this season says the grain stayed sound:
 
-and across the window the reading spent
+$$\text{weekly average of the morning peak:}\ 1{,}870\ \text{to}\ 2{,}090\ \text{ppm, with no steady climb}$$
 
-$$46\%\ \text{of all windows above } 1{,}000\ \text{ppm}$$
+$$\text{evening low:}\ 375\ \text{to}\ 400\ \text{ppm, every day}$$
 
-Take the five days around that peak and put the three channels side by side:
-
-$$\text{CO}_2: 380 \rightarrow 2{,}350\ \text{ppm} \quad (6.2\times)$$
-
-$$\text{temperature}: 17.0 \rightarrow 26.7\ ^\circ\text{C} \quad \text{(inside its ordinary range)}$$
-
-$$\text{humidity}: 40.5 \rightarrow 74.5\%$$
-
-The temperature excursion looks dramatic until you notice that 26.7 °C is below the 27.9 °C this silo reached anyway during ordinary warm weather. Nothing about the temperature reading is out of character. The CO2 reading is six times its own baseline, and there is no weather that does that to a carbon dioxide concentration.
+The highest single peak, **2,350 ppm** on 6 July, sits inside that spread. The last week of the record was among the higher ones, which is a reason to keep watching and not a reason to act. Temperature could not have said any of this. Its daily swing is driven by the sun, and it would bury a wet pocket's small heat in the same way it buried everything else.
 
 ## Why CO2 is the leading indicator
 
@@ -91,7 +83,7 @@ The temperature excursion looks dramatic until you notice that 26.7 °C is below
 
 Respiration produces CO2 and heat together, but the two signals face very different competition:
 
-- The CO2 in a silo has **essentially one source**, which is respiration. Background is outdoor air at around 400 ppm and nothing else moves it. A rise is biological by elimination.
+- The CO2 in a silo has **essentially one source**, which is respiration. Background is outdoor air at around 400 ppm. Moving air lowers it; nothing but respiration raises it.
 - The heat from respiration has to be **detected inside a much larger thermal signal** driven by the sun and the season, and it is small.
 
 So the same event produces a CO2 change of several hundred percent and a temperature change of a fraction of a degree buried in eleven degrees of weather. This is why published work on stored grain finds CO2 gives a faster and more sensitive indication of spoilage and mycotoxin risk than temperature and relative humidity, and why a wet pocket introduced deliberately raises CO2 sharply while temperature stays comparatively stable.
