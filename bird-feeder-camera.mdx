@@ -64,7 +64,12 @@ Each visit sends one small reading, under 100 bytes:
 - **birds**: the most birds seen at once in the visit;
 - **visit_s**: seconds from the first sighting to the last, not the length of the clip;
 - **song**: the share of the visit with sound in the 2 to 8 kHz band, where most small birds sing. It is an estimate, not a recognition of the singer;
-- **visits_today**: visits since midnight.
+Every half hour in daylight it also sends a second small reading:
+
+- **visits**: visits that ended in that half hour;
+- **bird_min**: minutes with a bird at the feeder in that half hour.
+
+Until 16 December the camera sent `visits_today`, a count since midnight. On a chart it climbed all day like a staircase and fell to zero at midnight, and adding it over a week counted the same visit many times. A count for each half hour can be added, averaged by hour of the day, and compared between days. A half hour with no bird sends a real 0, because the camera was watching.
 
 A value the camera could not measure honestly is left out of the reading, never sent as zero. A zero would draw a false point on every chart.
 
@@ -85,7 +90,7 @@ You cannot, and neither can we. Until 14 December the camera sent a reading only
 
 ![Panel (a): readings arrive only when a bird comes, so a quiet morning and a dead camera leave the same gap. Panel (b): a heartbeat every 4 minutes in daylight; heartbeats with no visits mean the birds stayed away, and a gap in the heartbeats means the camera stopped](./images/quiet-or-off-heartbeat.svg)
 
-The fix costs almost nothing. Since 14 December the camera sends a **heartbeat** every 4 minutes in daylight. It carries only `visits_today`, never `birds: 0`, so the charts still show visits only. Its job is to arrive. Thirteen hours of daylight make
+The fix costs almost nothing. Since 14 December the camera sends a **heartbeat** every 4 minutes in daylight. It is empty: no `birds: 0`, no count, so the charts still show visits only. Its job is to arrive. Thirteen hours of daylight make
 
 $$\frac{13 \times 60\ \text{min}}{4\ \text{min}} = 195\ \text{heartbeats a day}$$
 
@@ -202,6 +207,18 @@ Visits come in **bursts**. 23 of the 51 gaps between one visit and the next on t
 
 That brings back the definition of a visit. With the 30 second rule, these eight days had 59 visits. Join any two visits less than 10 minutes apart and they had 36. Both numbers are honest. They count different things, and a chart that says "visits" must say which.
 
+Is there a better rule than 30 seconds? Animal behaviour research has a standard test for this, the **bout criterion** of Sibly, Nott and Fletcher (1990). If visits come in bursts, the gaps between them are a mix of two kinds: short gaps inside a burst and long gaps between bursts. Fit two exponential curves to all the gaps, and the gap length where the two kinds are equally likely is the natural place to split.
+
+For this feeder the fit gives about **19 minutes** (90% range 14 to 25 minutes). Inside a burst the gaps average about 5 minutes; between bursts, about 1 hour 50 minutes. There is no natural break near 30 seconds or near 2 minutes, so moving the rule a little only moves the count, it does not make it more true. The camera keeps 30 seconds for a visit, and the page leads with **bird_min**, the minutes with a bird present. That number does not depend on where a visit is cut.
+
+### A visit of two and a half hours that was not one
+
+On 16 December the page showed a visit of 8,501 seconds, about 2 hours 22 minutes. The clips told a different story. The low morning sun lit the feeder door, and the second check, the one that looks again at an enlarged cut-out, read the lit door as a bird again and again. Real birds came several times in that stretch, and the false sightings joined them into one long visit.
+
+Two fixes followed. The second check was trained again with 137 cut-outs from that morning, labelled by eye. Replayed on the same morning, it called the empty door a bird 6% of the time, where before it said bird every time. And a door sighting with no bird seen anywhere else is believed for 15 minutes at most. A real visit of 13 minutes, found while checking, stays whole.
+
+Every visit over 4 minutes in the record was then checked against its clip. All seven are real, the longest 807 seconds. The lesson is the one in [Measuring the detector on its own record](#measuring-the-detector-on-its-own-record): a number that looks too large is worth opening, and the clip is the evidence.
+
 ### How many at once, how long, and how loud
 
 The length of each visit was measured again from its clip, checking two frames a second: from the first frame with a bird to the last. 101 of the 105 visits have a length; in the other 4, no frame kept a bird after the checks. Half the visits lasted 8 seconds or less, 54 lasted under 10 seconds, and the longest lasted 64 seconds. Added together they make 1,299 seconds, the 22 minutes above.
@@ -311,7 +328,7 @@ Among the cases, [a detector that reads zero](/learn/remote-monitoring/gas-detec
 <InArticleAd />
 
 
-The live page shows each visit as it arrives, with its best photo and the count for the day. To make one of your own, the [build page for the feeder and its camera](/build/bird-feeder-camera/) has the laser files, the drawings and the steps. To put your own camera or sensor on a page like this one, you can [send readings without creating an account](https://siliconwit.io/try) and see them arrive in a couple of minutes, or read [how to connect a first device](/product-development/siliconwit-io/getting-started-with-siliconwit-io/).
+The live page shows each visit as it arrives, with its best photo, and a **Day pattern**: the usual minutes with a bird for each hour of the day, with today drawn over it. Any device on siliconwit.io gets the same chart from its own fields. To make one of your own, the [build page for the feeder and its camera](/build/bird-feeder-camera/) has the laser files, the drawings and the steps. To put your own camera or sensor on a page like this one, you can [send readings without creating an account](https://siliconwit.io/try) and see them arrive in a couple of minutes, or read [how to connect a first device](/product-development/siliconwit-io/getting-started-with-siliconwit-io/).
 
 <LinkButton href="https://siliconwit.io/d/bird-feeder" variant="minimal">Open the feeder's live page</LinkButton>
 <LinkButton href="https://siliconwit.io" variant="primary">Monitor your own equipment</LinkButton>
