@@ -63,11 +63,14 @@ Each visit sends one small reading, under 100 bytes:
 
 - **birds**: the most birds seen at once in the visit;
 - **visit_s**: seconds from the first sighting to the last, not the length of the clip;
-- **song**: the share of the visit with sound in the 2 to 8 kHz band, where most small birds sing. It is an estimate, not a recognition of the singer;
+- **song**: the share of the visit with sound in the 2 to 8 kHz band, where most small birds sing. It is an estimate, not a recognition of the singer.
+
 Every half hour in daylight it also sends a second small reading:
 
 - **visits**: visits that ended in that half hour;
 - **bird_min**: minutes with a bird at the feeder in that half hour.
+
+Since 15 December, birdsong with no bird at the feeder is a reading too: **heard_s**, the seconds of song heard nearby. Visit and heard readings also carry **area_temp_c** and **area_rain_mm**, the hour's temperature and rain for the area from a public weather archive, not from a sensor at the feeder.
 
 Until 16 December the camera sent `visits_today`, a count since midnight. On a chart it climbed all day like a staircase and fell to zero at midnight, and adding it over a week counted the same visit many times. A count for each half hour can be added, averaged by hour of the day, and compared between days. A half hour with no bird sends a real 0, because the camera was watching.
 
@@ -94,7 +97,7 @@ The fix costs almost nothing. Since 14 December the camera sends a **heartbeat**
 
 $$\frac{13 \times 60\ \text{min}}{4\ \text{min}} = 195\ \text{heartbeats a day}$$
 
-each under 100 bytes, so less than 20 kB a day. The public page now shows "Not reporting" after 5 minutes without any data. A quiet morning with heartbeats means no birds. A gap in the heartbeats means the camera stopped, and only from that day on can an empty day be counted as an empty day.
+each under 100 bytes, so less than 20 kB a day. At night the camera switches off, and it is back on by 05:30, before first light. The public page now shows "Not reporting" after 5 minutes without any data. A quiet morning with heartbeats means no birds. A gap in the heartbeats means the camera stopped, and only from that day on can an empty day be counted as an empty day.
 
 This is the same trap as [a gas detector that reads zero](/learn/remote-monitoring/gas-detector-reads-zero/): silence carries information only when the device also says it is alive. Every monitor that reports on events has it: a gate counter, a door contact on a cold room, a pump that reports only when it starts.
 
@@ -234,7 +237,7 @@ Be clear about the limits before anyone quotes these numbers.
 
 - **Which birds.** The detector knows "bird", not the kind of bird. The photos show mostly sparrows. To count by kind, label a sample of photos by hand, then train a classifier on them, or use sound recognition for the calls.
 - **Seasons.** Eight weeks is one short season. Breeding, rains and food elsewhere change visits through the year. A full year is the least that shows them.
-- **Weather.** There is no weather sensor at the feeder. A free historical weather archive, joined to the visits by date and hour, would show whether rain or wind keeps the birds away.
+- **Weather.** The temperature and rain are for the area, from a weather archive, not measured at the feeder. Joined to a full year of visits by hour, they can show whether rain keeps the birds away.
 - **A control.** One feeder cannot separate the birds' habits from changes at this feeder. A second feeder nearby, left unchanged, or the planned new feeder put up beside the old one, gives a comparison.
 - **When the camera was watching.** Solved from 14 December by the heartbeat, and only from then on.
 
