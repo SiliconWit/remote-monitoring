@@ -1,0 +1,182 @@
+---
+title: 'The Vents Were Already Fully Open: Reading a Poultry House Before the Heat'
+description: 'In 89 days this broiler house reached 30 °C on 8 days. On every one of them the vents were fully open 30 to 90 minutes earlier. How to read the room a ventilation system has left, and why a fan failure needs its own alarm.'
+contributors: "sam-macharia"
+pubDate: 2026-12-27
+tags: ["agriculture", "remote-monitoring", "iot", "poultry", "ventilation", "heat-stress", "animal-welfare"]
+excerpt: "A poultry house can hold a steady temperature all morning and have nothing left to hold it with. The temperature says the house is fine. The vent opening says how much help is left. This case reads 89 days of a broiler house and shows which of the two warns first, and what neither of them can do when the fans stop."
+heroImage: "https://siliconwit.com/device-plots/broiler-house-climate-3.webp"
+---
+
+import TawkWidget from '../../../../components/TawkWidget.astro';
+import UniversalContentContributors from '../../../../components/UniversalContentContributors.astro';
+import InArticleAd from '../../../../components/InArticleAd.astro';
+import Copyright from '../../../../components/Copyright.astro';
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+import LessonAudio from '../../../../components/LessonAudio.astro';
+import RemoteMonitoringComments from '../../../../components/remote-monitoring/RemoteMonitoringComments.astro';
+
+<UniversalContentContributors 
+  contributors={frontmatter.contributors}
+/>
+
+It is a warm morning and the thermometer in the poultry house reads 28 °C, as it did yesterday. Nobody worries. But yesterday the vents were half open, and today they are fully open. The same temperature now means something else: the house has no more cooling to give, and the hottest hours are still to come. #Agriculture #RemoteMonitoring #Poultry
+
+<LessonAudio src="/media/lesson-audio/remote-monitoring/poultry-house-ventilation-monitoring-4e8b3d36.mp3" minutes={3} />
+
+## The installation
+
+A broiler house with vents that open wider as the house warms. The device reads the temperature inside and outside, the vent opening, humidity, carbon dioxide and sunlight, about every 30 minutes.
+
+:::note[About this device]
+The charts below come from a SiliconWit reference device: a continuously running installation kept online so anyone can open a populated dashboard for their own industry before connecting equipment of their own. Its readings come from a physics model driven by real weather data. The images are captured snapshots; the [live device](https://siliconwit.io/d/broiler-house-climate) keeps moving.
+:::
+
+Every figure here is measured over one fixed window: **89 whole days, 29 September to 26 December 2026**, 4,195 readings. Times are UTC.
+
+## The hottest day
+
+<InArticleAd />
+
+
+![Two panels for 22 October. Above, the temperature inside stays near 26 degrees while outside rises from 19, then both rise together to a peak of 31.9 degrees inside at 10:52. Below, the vent opening climbs to 100 percent at 08:22 and stays there until 13:32](/device-plots/broiler-house-climate-1.webp)
+
+On 22 October the outside air warmed quickly. Until about 06:30 the house hardly noticed: the vents opened a little wider with each reading, and the inside stayed near 26 °C.
+
+At **08:22** the vents reached 100%. The inside read **29.2 °C**, which many people would accept on a hot day. From that moment the house could only follow the weather. It peaked at **31.9 °C** at 10:52, two and a half hours later, and the vents did not begin to close until after 13:32.
+
+The temperature gave its warning at the peak. The vents gave theirs at 08:22.
+
+## What changes when the vents are fully open
+
+<InArticleAd />
+
+
+![Inside temperature against outside temperature for 4,195 readings. While the vents have room, the points form a nearly flat band that rises about 0.3 degrees for each degree outside. Once the vents are fully open the points turn steeply upward, about 1 degree for each degree outside](/device-plots/broiler-house-climate-2.webp)
+
+Each point is one reading. The shape has two parts.
+
+- **While the vents have room** and it is above 20 °C outside, each extra degree outside adds about **0.3 °C** inside. The opening vents absorb the rest.
+- **Once they are fully open**, each extra degree outside adds about **1.0 °C** inside. Nothing absorbs it any more.
+
+$$\text{outside}\ +3\ ^\circ\text{C}\ \Rightarrow\ \text{inside}\ +0.9\ ^\circ\text{C with room left},\quad +3\ ^\circ\text{C with none}$$
+
+This is true of any system that works harder to hold a reading steady: a cold room compressor, a pump that holds a pressure, a building's air conditioning. While it has room, the reading looks calm. **The effort carries the warning, and the reading does not.**
+
+## The season, day by day
+
+<InArticleAd />
+
+
+![Two panels over 89 days. Above, the widest vent opening each day, with 17 days in red that reached 100 percent, most of them in October. Below, the peak temperature inside each day: 8 of the red days pass a dashed line at 30 degrees and 9 stay under it](/device-plots/broiler-house-climate-3.webp)
+
+The vents were fully open on **17 of the 89 days**, about 47 hours in total. The inside temperature reached 30 °C on **8** of those days, and on no other day.
+
+- On **all 8**, the vents were fully open first, **30 to 90 minutes** before the house reached 30 °C.
+- On the other **9**, the house had nothing left and a 30 °C limit stayed silent. One warmer hour outside would have passed it.
+
+In the same window the device raised **38 alerts for high humidity** and none about the vents. The one reading that showed the house was at its limit had no rule on it.
+
+The house did stay inside the limits that the European rules set for these buildings: at most **3,000 ppm** of carbon dioxide and **20 ppm** of ammonia at the height of the birds' heads, and, when it is over 30 °C outside, an inside temperature no more than **3 °C** above it. Carbon dioxide peaked at 870 ppm, and on the hottest readings the house was at most 1.4 °C above the outside air. This device does not measure ammonia, so it says nothing about that limit.
+
+## What a trend cannot do: the fans stop
+
+<InArticleAd />
+
+
+There are two different risks in this house, and one alarm cannot cover both.
+
+**The house runs out of room.** This takes hours. A reading every 30 minutes shows it in good time, and a message to a phone is quick enough.
+
+**The ventilation fails.** This takes minutes. The University of Kentucky's guide says birds survive [only 20 to 30 minutes](https://afs.mgcafe.uky.edu/poultry/chapter-7-emergency-ventilation) above 97 °F (36 °C) in still air. A reading every 30 minutes can miss the whole event.
+
+So the second risk belongs to equipment in the house itself:
+
+- **A local alarm** on power loss, on fan or vent failure and on high temperature, which sounds without the internet.
+- **A backup that starts by itself**: a standby generator, or curtains that drop open when the power goes.
+- **A test on a fixed day**, written down. In England, an alarm and backup ventilation are [required by law](https://assets.publishing.service.gov.uk/media/5a7990d2ed915d07d35b67de/pb10543-heat-stress-050330.pdf) where the birds depend on powered ventilation.
+
+Remote monitoring then adds what the local alarm cannot: it calls someone who is not on the farm, it reports that the house itself has gone silent, and it keeps the record of when it started and when it ended. It is a second line and never the only one.
+
+:::tip[Instrument it]
+Send a message **the moment** the power fails or a fan stops, not at the next scheduled reading. Then set a second alert for silence: no reading for two intervals is a fault too, because a house without power cannot report that it has no power.
+:::
+
+## Rules worth setting
+
+<InArticleAd />
+
+
+| When | Then | Who |
+|---|---|---|
+| Vents over 80% open | Prepare: check the fans, the water and the forecast | Person on the farm |
+| Vents fully open for 30 minutes | Act: start more fans or cooling | Farm manager |
+| Power off, or a fan stops | Backup starts by itself, local alarm sounds, phone call | Everyone on the list |
+| No reading for 60 minutes | Call the farm | Farm manager |
+| Vents fully open on several days in a week | Plan: more fans, cooling, or fewer birds in the hot months | Owner |
+
+The first row is worth its place. In this window it would have fired on 28 of the 89 days, and on the 8 hottest it came **one to two and a half hours** before 30 °C.
+
+The last row is where a season of readings pays most. Defra's advice for hot weather is fast air over the birds and, where possible, fewer birds in the house. Both have to be arranged before the hot week arrives, and 8 of the 17 fully open days came in one run, from 19 to 26 October. A record of the vents shows when to expect the next one.
+
+## What this is worth
+
+<InArticleAd />
+
+
+The numbers below are a worked example, not a promise. Put your own figures in.
+
+A house of 10,000 birds near sale at USD 3 each holds **USD 30,000**, and a ventilation failure can take most of it in one afternoon. Heat that does not kill also costs: hot birds eat less and grow more slowly.
+
+- **The sensors are few.** Two temperatures, one vent position and one power signal cover every rule in the table.
+- **The first response is cheap.** Starting a fan earlier costs a few units of electricity.
+- **The record helps after a loss.** An insurer or a buyer asks when the power failed, when the backup started and who was told.
+
+## What to measure if you keep poultry
+
+<InArticleAd />
+
+
+<CardGrid>
+  <Card title="Vent opening or fan stage" icon="approve-check">
+    How hard the house is working. It shows how much help is left, before the temperature moves.
+  </Card>
+  <Card title="Temperature inside and outside" icon="approve-check">
+    At the height of the birds. The difference between the two says if the ventilation is doing its work.
+  </Card>
+  <Card title="Mains power and fan running" icon="approve-check">
+    Sent the moment it changes. This is the failure that takes minutes.
+  </Card>
+  <Card title="Ammonia, humidity and carbon dioxide" icon="approve-check">
+    The air the birds breathe. These matter most in cool weather, when the vents are nearly closed.
+  </Card>
+</CardGrid>
+
+## Related installations
+
+<InArticleAd />
+
+
+A [greenhouse of cut flowers](/learn/remote-monitoring/greenhouse-cut-flowers/) uses vents in the same way and shows what happens to an alarm that fires every night. A [grain silo](/learn/remote-monitoring/grain-storage-spoilage-monitoring/) shows how to choose the reading that carries the signal. The [cold store case](/learn/remote-monitoring/cold-store-seafood/) reads the same idea in a compressor: how much of each hour it must run to hold its temperature.
+
+To build the measurement yourself, start from the [greenhouse node](/build/greenhouse-node/), which reads the same air and runs a fan by a rule.
+
+## See it running
+
+<InArticleAd />
+
+
+The device page shows the live readings, the charts and the alert history. If the device link below ever stops resolving, the [public device gallery](https://siliconwit.io/public-devices) lists everything currently shared.
+
+To put your own house on a chart, you can [send readings without creating an account](https://siliconwit.io/try) and see them arrive on a live chart in a couple of minutes, or read [how to connect a first device](/product-development/siliconwit-io/getting-started-with-siliconwit-io/).
+
+<LinkButton href="https://siliconwit.io/d/broiler-house-climate" variant="minimal">Open this device</LinkButton>
+<LinkButton href="https://siliconwit.io" variant="primary">Monitor your own equipment</LinkButton>
+
+<RemoteMonitoringComments />
+
+
+
+<InArticleAd />
+<TawkWidget />
+<Copyright />

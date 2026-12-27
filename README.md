@@ -38,6 +38,7 @@ A post-per-installation series on what connected equipment actually tells you. E
 | 16 | [The Bearing Told Us in May](https://siliconwit.com/learn/remote-monitoring/vibration-trend-bearing-wear/) | [Production line drive motor](https://siliconwit.io/d/production-line-motor) | Trend as a forecast, not a threshold |
 | 17 | [Two Zones, Same Loss, Opposite Cause](https://siliconwit.com/learn/remote-monitoring/non-revenue-water-district-metering/) | [DMA residential, older mains, commercial](https://siliconwit.io/d/dma-old-mains-zone) | Physical loss against apparent loss |
 | 18 | [Quiet, or Switched Off?](https://siliconwit.com/learn/remote-monitoring/bird-feeder-camera/) | [Bird feeder camera](https://siliconwit.io/d/bird-feeder), a real device | Events, heartbeats and a detector you can measure |
+| 19 | [The Vents Were Already Fully Open](https://siliconwit.com/learn/remote-monitoring/poultry-house-ventilation-monitoring/) | [Broiler house climate](https://siliconwit.io/d/broiler-house-climate) | The effort warns before the reading does |
 
 Every installation above is on the [public device gallery](https://siliconwit.io/public-devices), open with no account.
 
@@ -66,6 +67,7 @@ remote-monitoring/
 ├── vibration-trend-bearing-wear.mdx
 ├── non-revenue-water-district-metering.mdx
 ├── bird-feeder-camera.mdx
+├── poultry-house-ventilation-monitoring.mdx
 ├── images/
 │   ├── availability-arithmetic.svg
 │   ├── compressor-duty-headroom.svg
