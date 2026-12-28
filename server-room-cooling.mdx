@@ -1,0 +1,179 @@
+---
+title: 'Sixteen Times in 89 Days: What a Server Room Does When Its Cooling Stops'
+description: 'In 89 days this server room lost its cooling 16 times, 14 of them with nobody at work. The daily average never passed 22.8 °C. How many minutes a hot server room leaves you, and which alarm can use them.'
+contributors: "sam-macharia"
+pubDate: 2026-12-28
+tags: ["server-room", "remote-monitoring", "iot", "cooling", "data-centre", "uptime", "alerts"]
+excerpt: "A server room makes the same heat day and night, so when the cooling stops it warms at once. This case reads 89 days of one room: 16 stops, 9 of them past 32 °C, and a daily average that showed none of it. It works out how many minutes there are to act, and who can use them at one in the morning."
+heroImage: "https://siliconwit.com/device-plots/server-room-cooling-1.webp"
+---
+
+import TawkWidget from '../../../../components/TawkWidget.astro';
+import UniversalContentContributors from '../../../../components/UniversalContentContributors.astro';
+import InArticleAd from '../../../../components/InArticleAd.astro';
+import Copyright from '../../../../components/Copyright.astro';
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+import LessonAudio from '../../../../components/LessonAudio.astro';
+import RemoteMonitoringComments from '../../../../components/remote-monitoring/RemoteMonitoringComments.astro';
+
+<UniversalContentContributors 
+  contributors={frontmatter.contributors}
+/>
+
+It is one in the morning on a Monday, and the office is dark. In the server room the cooling unit stops. The servers do not stop, so the heat stays in the room. By 01:40 the air is at 34.5 °C. By 02:00 it is normal again, and when people arrive at eight there is nothing to see. #ServerRoom #RemoteMonitoring #Uptime
+
+<LessonAudio src="/media/lesson-audio/remote-monitoring/server-room-cooling-3258df01.mp3" minutes={3} />
+
+## The installation
+
+A small server room with four racks and one cooling unit. The servers use about 5.7 kW, and all of it becomes heat. The device reads the air temperature, the work of the cooling unit, the electricity of the servers, the door and the air outside. It sends a reading every 10 minutes, with the hottest moment of those 10 minutes in it.
+
+:::note[About this device]
+The charts below come from a SiliconWit reference device: a continuously running installation kept online so anyone can open a populated dashboard for their own industry before connecting equipment of their own. Its readings come from a physics model driven by real weather data. The images are captured snapshots; the [live device](https://siliconwit.io/d/server-room-cooling) keeps moving, and its [digital twin](/digital-twins/server-room-cooling/) shows the same room in 3D.
+:::
+
+Every figure here is measured over one fixed window: **89 whole days, 30 September to 27 December 2026**, 12,816 readings. Times are UTC.
+
+## One night
+
+<InArticleAd />
+
+
+![Two panels for the night of 7 December. Above, the hottest air sits near 22.6 degrees, then climbs from 00:50, passes 27 degrees at 01:00 and 32 degrees at 01:20, and peaks at 34.5 at 01:40. Below, the cooling unit drops from 50 percent to zero, stays there until 01:30, then works at 90 and 100 percent](/device-plots/server-room-cooling-1.webp)
+
+The room sat at 22.6 °C. Then the cooling unit stopped.
+
+- **00:50**: 24.5 °C.
+- **01:00**: 27.6 °C, the first reading over 27 °C.
+- **01:20**: 32.4 °C.
+- **01:40**: 34.5 °C, the peak. The unit had just started again by itself.
+
+Two lines on the chart matter. ASHRAE, whose guidelines are the usual reference, recommends [18 to 27 °C](https://xp20.ashrae.org/datacom1_4th/ReferenceCard.pdf) at the air inlet, and allows its common class A1 up to 32 °C. Between those two lines this room gave **20 minutes**.
+
+## Sixteen stops on one clock
+
+<InArticleAd />
+
+
+![Sixteen lines that all start together at the first reading over 27 degrees. Nine red lines pass 32 degrees about 20 minutes later and peak between 32.6 and 38.1. Seven green lines turn back first](/device-plots/server-room-cooling-2.webp)
+
+It was not one bad night. The cooling stopped **16 times**. Here every stop starts at its first reading over 27 °C.
+
+- **9 of the 16 passed 32 °C.** On all nine, it took **20 minutes** from the first reading over 27 °C.
+- **The hottest reached 38.1 °C**, on 22 December. That stop lasted about ten minutes longer than the others.
+- **The other 7 ended without passing 32 °C**, because the unit came back sooner. Nobody did anything to save them.
+
+The lines climb together because the heat is always there. A cold store warms slowly when its compressor stops, since only the weather pushes heat in. A server room carries its own heater.
+
+**14 of the 16** came outside office hours, at night or on a weekend. That is not bad luck. A week has 168 hours, and people are at work for about 50 of them.
+
+## What the average shows
+
+<InArticleAd />
+
+
+![Eighty-nine days. The daily average is a flat line between 21.6 and 22.8 degrees. The hottest reading of each day is a row of grey dots near 23 degrees, with sixteen red dots between 27.7 and 38.1](/device-plots/server-room-cooling-3.webp)
+
+The average temperature of each day stayed between **21.6 and 22.8 °C**. The day that reached 38.1 °C had an average of 22.8 °C.
+
+All the time over 27 °C adds up to **10.5 hours in 89 days**, about half of one percent. A monthly report that says "average 22 °C, in range 99.5% of the time" is true, and it hides sixteen failures of the same machine.
+
+So keep the **highest** reading of each period, never only the average. And count the stops. One stop is an event. Sixteen are a unit that needs repair.
+
+## Which alarm can use 20 minutes
+
+<InArticleAd />
+
+
+A message at 27 °C leaves about 20 minutes before 32 °C. That is enough for some answers and too short for others.
+
+- **Someone in the building** can open the door, start a spare fan and reset the unit.
+- **Someone at home** cannot arrive in time. They can shut servers down from where they are, if the order was agreed before.
+- **A spare unit** that starts by itself needs nobody.
+
+Can another reading warn earlier? The cooling unit's own work can, a little. In half of these stops it read zero one reading, or 10 minutes, before the air passed 27 °C. In the other half both came in the same reading. With a report every 10 minutes, that is the most it can give.
+
+:::tip[Instrument it]
+Do not wait for the next reading. Send a message **the moment** the cooling unit stops while the servers are still on, and check it against the temperature two minutes later. In this room that is worth at least 10 minutes more than a limit on the temperature alone.
+:::
+
+And measure from more than one place. If the power fails, the cooling can stop while a battery keeps the servers on. The device needs that battery too, or a message that says it has gone silent.
+
+## Rules worth setting
+
+<InArticleAd />
+
+
+| When | Then | Who |
+|---|---|---|
+| Cooling at zero for 2 minutes, servers on | The spare unit or fan starts, and a message goes out | IT person on duty |
+| Air over 27 °C | Phone call. Stop copies and test servers from home | IT person on duty |
+| Air over 32 °C | Shut the servers down in the agreed order | IT manager |
+| No reading for 20 minutes | Call the building | Security desk |
+| Two stops in one month | Repair or replace the unit | Facilities manager |
+
+The last row would have caught this unit in October, when it stopped six times. The room then had ten more stops.
+
+The third row needs work before the day comes. Write down which servers go first and which stay to the end, and try it once on a quiet weekend.
+
+## What this is worth
+
+<InArticleAd />
+
+
+The numbers below are a worked example, not a promise. Put your own figures in.
+
+An office of 40 people that cannot work for one day, at USD 60 a person, loses **USD 2,400**, before any repair. A spare portable cooling unit costs a few hundred dollars once.
+
+- **The sensors are few.** Two temperatures, one signal from the cooling unit and one from the mains cover the table.
+- **Colder is not safer.** Running this room 3 °C colder would add about 10 minutes to each stop, and cost electricity every day of the year.
+- **The record helps the repair.** A supplier who sees sixteen dates and times looks for a fault. One who hears "it was hot last week" resets the unit and leaves.
+
+## What to measure if you keep a server room
+
+<InArticleAd />
+
+
+<CardGrid>
+  <Card title="Air at the front of the racks" icon="approve-check">
+    Near the top, where the warm air comes back first. Keep the highest reading of each period.
+  </Card>
+  <Card title="Cooling unit working or stopped" icon="approve-check">
+    Sent the moment it changes. It is the first sign you can have.
+  </Card>
+  <Card title="Electricity of the servers" icon="approve-check">
+    This is your heat. If it doubles, your minutes are cut in half.
+  </Card>
+  <Card title="Mains power and battery" icon="approve-check">
+    A battery that carries the servers and not the cooling makes a hot room.
+  </Card>
+</CardGrid>
+
+## Related installations
+
+<InArticleAd />
+
+
+The [cold store case](/learn/remote-monitoring/cold-store-seafood/) reads a compressor that works harder each week. The [poultry house](/learn/remote-monitoring/poultry-house-ventilation-monitoring/) has the same two risks: one that takes hours, and one that takes minutes. The [building power case](/learn/remote-monitoring/building-power-monitoring/) counts the outages that stop a cooling unit.
+
+To build the measurement yourself, start from the [live sensor node](/build/live-sensor-node/), which sends a temperature to a live chart.
+
+## See it running
+
+<InArticleAd />
+
+
+Open the [digital twin](/digital-twins/server-room-cooling/) and stop the cooling yourself: it counts the minutes for the room as it is now. The device page shows the live readings, the charts and the alert history. If the device link below ever stops resolving, the [public device gallery](https://siliconwit.io/public-devices) lists everything currently shared.
+
+To put your own room on a chart, you can [send readings without creating an account](https://siliconwit.io/try) and see them arrive on a live chart in a couple of minutes, or read [how to connect a first device](/product-development/siliconwit-io/getting-started-with-siliconwit-io/).
+
+<LinkButton href="https://siliconwit.io/d/server-room-cooling" variant="minimal">Open this device</LinkButton>
+<LinkButton href="https://siliconwit.io" variant="primary">Monitor your own equipment</LinkButton>
+
+<RemoteMonitoringComments />
+
+
+
+<InArticleAd />
+<TawkWidget />
+<Copyright />
